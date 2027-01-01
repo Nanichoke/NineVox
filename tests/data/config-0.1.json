@@ -1,0 +1,134 @@
+{
+  "version": 3,
+  "input": {
+    "id": "{0.0.1.00000000}.{00000000-0000-0000-0000-000000000001}",
+    "name": "Microphone (6- USB Condenser Microphone)"
+  },
+  "output": {
+    "id": "{0.0.0.00000000}.{00000000-0000-0000-0000-000000000002}",
+    "name": "CABLE In 16 Ch (VB-Audio Virtual Cable)"
+  },
+  "muted": false,
+  "bypass": false,
+  "latency_mode": "balanced",
+  "buffer_ms": null,
+  "dsp": {
+    "input_gain_db": 11.0,
+    "high_pass": {
+      "enabled": true,
+      "freq": 70.0
+    },
+    "denoise": {
+      "enabled": true,
+      "amount": 75.0
+    },
+    "gate": {
+      "enabled": true,
+      "threshold_db": -50.0,
+      "range_db": 10.0,
+      "attack_ms": 3.0,
+      "hold_ms": 200.0,
+      "release_ms": 250.0,
+      "use_vad": true
+    },
+    "eq": {
+      "enabled": true,
+      "preset": "natural",
+      "tone": {
+        "warmth": -5.0,
+        "clarity": 45.0,
+        "presence": 45.0,
+        "air": 35.0,
+        "rumble": 35.0,
+        "hiss": 25.0
+      },
+      "custom": [
+        {
+          "enabled": true,
+          "kind": "low_shelf",
+          "freq": 80.0,
+          "gain_db": 0.0,
+          "q": 0.7
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 160.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 320.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 640.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 1250.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 2500.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 4000.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 6300.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 9000.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "high_shelf",
+          "freq": 12000.0,
+          "gain_db": 0.0,
+          "q": 0.7
+        }
+      ]
+    },
+    "compressor": {
+      "enabled": true,
+      "threshold_db": -22.0,
+      "ratio": 2.2,
+      "attack_ms": 10.0,
+      "release_ms": 180.0,
+      "knee_db": 10.0,
+      "makeup_db": 2.0
+    },
+    "output_gain_db": -3.0,
+    "limiter": {
+      "ceiling_db": -1.0,
+      "release_ms": 80.0
+    }
+  },
+  "advanced_eq": false
+}

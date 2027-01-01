@@ -1,0 +1,666 @@
+{
+  "version": 4,
+  "input": {
+    "id": "mic-id",
+    "name": "Micro"
+  },
+  "output": {
+    "id": "cable-id",
+    "name": "CABLE"
+  },
+  "monitor": {
+    "device": {
+      "id": "headphones-id",
+      "name": "Headphones"
+    },
+    "volume_db": -12.0
+  },
+  "muted": false,
+  "bypass": false,
+  "latency_mode": "balanced",
+  "buffer_ms": null,
+  "dsp": {
+    "input_gain_db": 11.0,
+    "high_pass": {
+      "enabled": true,
+      "freq": 84.0
+    },
+    "denoise": {
+      "enabled": true,
+      "amount": 100.0
+    },
+    "gate": {
+      "enabled": true,
+      "threshold_db": -50.0,
+      "range_db": 16.0,
+      "attack_ms": 3.0,
+      "hold_ms": 200.0,
+      "release_ms": 250.0,
+      "use_vad": true
+    },
+    "eq": {
+      "enabled": true,
+      "preset": "warm",
+      "tone": {
+        "warmth": 50.0,
+        "clarity": 10.0,
+        "presence": -10.0,
+        "air": 0.0,
+        "rumble": 0.0,
+        "hiss": 0.0
+      },
+      "custom": [
+        {
+          "enabled": true,
+          "kind": "low_shelf",
+          "freq": 100.0,
+          "gain_db": -0.0,
+          "q": 0.7
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 200.0,
+          "gain_db": -12.4,
+          "q": 0.7
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 350.0,
+          "gain_db": -0.24999999,
+          "q": 1.0
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 2500.0,
+          "gain_db": 12.0,
+          "q": 0.8
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 4500.0,
+          "gain_db": 12.0,
+          "q": 0.9
+        },
+        {
+          "enabled": true,
+          "kind": "peaking",
+          "freq": 7200.0,
+          "gain_db": -0.0,
+          "q": 2.0
+        },
+        {
+          "enabled": true,
+          "kind": "high_shelf",
+          "freq": 10000.0,
+          "gain_db": 0.0,
+          "q": 0.7
+        },
+        {
+          "enabled": false,
+          "kind": "peaking",
+          "freq": 6300.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": false,
+          "kind": "peaking",
+          "freq": 9000.0,
+          "gain_db": 0.0,
+          "q": 1.0
+        },
+        {
+          "enabled": false,
+          "kind": "high_shelf",
+          "freq": 12000.0,
+          "gain_db": 0.0,
+          "q": 0.7
+        }
+      ]
+    },
+    "compressor": {
+      "enabled": true,
+      "threshold_db": -22.0,
+      "ratio": 2.2,
+      "attack_ms": 10.0,
+      "release_ms": 180.0,
+      "knee_db": 10.0,
+      "makeup_db": 2.0
+    },
+    "output_gain_db": -3.0,
+    "limiter": {
+      "ceiling_db": -1.0,
+      "release_ms": 80.0
+    }
+  },
+  "advanced_eq": true,
+  "profiles": [
+    {
+      "id": 1,
+      "name": "Cấu hình trước 0.2",
+      "latency_mode": "balanced",
+      "buffer_ms": null,
+      "dsp": {
+        "input_gain_db": 11.0,
+        "high_pass": {
+          "enabled": true,
+          "freq": 70.0
+        },
+        "denoise": {
+          "enabled": true,
+          "amount": 75.0
+        },
+        "gate": {
+          "enabled": true,
+          "threshold_db": -50.0,
+          "range_db": 10.0,
+          "attack_ms": 3.0,
+          "hold_ms": 200.0,
+          "release_ms": 250.0,
+          "use_vad": true
+        },
+        "eq": {
+          "enabled": true,
+          "preset": "natural",
+          "tone": {
+            "warmth": -5.0,
+            "clarity": 45.0,
+            "presence": 45.0,
+            "air": 35.0,
+            "rumble": 35.0,
+            "hiss": 25.0
+          },
+          "custom": [
+            {
+              "enabled": true,
+              "kind": "low_shelf",
+              "freq": 80.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 160.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 320.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 640.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 1250.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 2500.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 4000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 6300.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 9000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "high_shelf",
+              "freq": 12000.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            }
+          ]
+        },
+        "compressor": {
+          "enabled": true,
+          "threshold_db": -22.0,
+          "ratio": 2.2,
+          "attack_ms": 10.0,
+          "release_ms": 180.0,
+          "knee_db": 10.0,
+          "makeup_db": 2.0
+        },
+        "output_gain_db": -3.0,
+        "limiter": {
+          "ceiling_db": -1.0,
+          "release_ms": 80.0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Game",
+      "latency_mode": "balanced",
+      "buffer_ms": null,
+      "dsp": {
+        "input_gain_db": 11.0,
+        "high_pass": {
+          "enabled": true,
+          "freq": 70.0
+        },
+        "denoise": {
+          "enabled": true,
+          "amount": 100.0
+        },
+        "gate": {
+          "enabled": true,
+          "threshold_db": -50.0,
+          "range_db": 16.0,
+          "attack_ms": 3.0,
+          "hold_ms": 200.0,
+          "release_ms": 250.0,
+          "use_vad": true
+        },
+        "eq": {
+          "enabled": true,
+          "preset": "gaming",
+          "tone": {
+            "warmth": -35.0,
+            "clarity": 50.0,
+            "presence": 40.0,
+            "air": 0.0,
+            "rumble": 60.0,
+            "hiss": 15.0
+          },
+          "custom": [
+            {
+              "enabled": true,
+              "kind": "low_shelf",
+              "freq": 80.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 160.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 320.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 640.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 1250.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 2500.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 4000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 6300.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 9000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "high_shelf",
+              "freq": 12000.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            }
+          ]
+        },
+        "compressor": {
+          "enabled": true,
+          "threshold_db": -22.0,
+          "ratio": 2.2,
+          "attack_ms": 10.0,
+          "release_ms": 180.0,
+          "knee_db": 10.0,
+          "makeup_db": 2.0
+        },
+        "output_gain_db": -3.0,
+        "limiter": {
+          "ceiling_db": -1.0,
+          "release_ms": 80.0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Họp",
+      "latency_mode": "balanced",
+      "buffer_ms": null,
+      "dsp": {
+        "input_gain_db": 11.0,
+        "high_pass": {
+          "enabled": true,
+          "freq": 70.0
+        },
+        "denoise": {
+          "enabled": true,
+          "amount": 75.0
+        },
+        "gate": {
+          "enabled": true,
+          "threshold_db": -50.0,
+          "range_db": 10.0,
+          "attack_ms": 3.0,
+          "hold_ms": 200.0,
+          "release_ms": 250.0,
+          "use_vad": true
+        },
+        "eq": {
+          "enabled": true,
+          "preset": "clear",
+          "tone": {
+            "warmth": -15.0,
+            "clarity": 45.0,
+            "presence": 25.0,
+            "air": 10.0,
+            "rumble": 30.0,
+            "hiss": 0.0
+          },
+          "custom": [
+            {
+              "enabled": true,
+              "kind": "low_shelf",
+              "freq": 80.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 160.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 320.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 640.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 1250.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 2500.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 4000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 6300.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 9000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "high_shelf",
+              "freq": 12000.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            }
+          ]
+        },
+        "compressor": {
+          "enabled": true,
+          "threshold_db": -22.0,
+          "ratio": 2.2,
+          "attack_ms": 10.0,
+          "release_ms": 180.0,
+          "knee_db": 10.0,
+          "makeup_db": 2.0
+        },
+        "output_gain_db": -3.0,
+        "limiter": {
+          "ceiling_db": -1.0,
+          "release_ms": 80.0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Stream",
+      "latency_mode": "safe",
+      "buffer_ms": null,
+      "dsp": {
+        "input_gain_db": 11.0,
+        "high_pass": {
+          "enabled": true,
+          "freq": 70.0
+        },
+        "denoise": {
+          "enabled": true,
+          "amount": 60.0
+        },
+        "gate": {
+          "enabled": true,
+          "threshold_db": -50.0,
+          "range_db": 10.0,
+          "attack_ms": 3.0,
+          "hold_ms": 200.0,
+          "release_ms": 250.0,
+          "use_vad": true
+        },
+        "eq": {
+          "enabled": true,
+          "preset": "podcast",
+          "tone": {
+            "warmth": 30.0,
+            "clarity": 30.0,
+            "presence": 20.0,
+            "air": 15.0,
+            "rumble": 30.0,
+            "hiss": 25.0
+          },
+          "custom": [
+            {
+              "enabled": true,
+              "kind": "low_shelf",
+              "freq": 80.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 160.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 320.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 640.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 1250.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 2500.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 4000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 6300.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "peaking",
+              "freq": 9000.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            {
+              "enabled": true,
+              "kind": "high_shelf",
+              "freq": 12000.0,
+              "gain_db": 0.0,
+              "q": 0.7
+            }
+          ]
+        },
+        "compressor": {
+          "enabled": true,
+          "threshold_db": -22.0,
+          "ratio": 3.0,
+          "attack_ms": 10.0,
+          "release_ms": 180.0,
+          "knee_db": 10.0,
+          "makeup_db": 2.0
+        },
+        "output_gain_db": -3.0,
+        "limiter": {
+          "ceiling_db": -1.0,
+          "release_ms": 80.0
+        }
+      }
+    }
+  ],
+  "active_profile": 2,
+  "app": {
+    "language": "english",
+    "theme": "dark",
+    "accent": "nine_vox",
+    "glass": "on",
+    "on_close": "ask",
+    "status_sound": false,
+    "hotkeys": {
+      "mute": {
+        "keys": null,
+        "enabled": true
+      },
+      "bypass": {
+        "keys": null,
+        "enabled": true
+      },
+      "window": {
+        "keys": null,
+        "enabled": true
+      },
+      "next_profile": {
+        "keys": null,
+        "enabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# Kết quả build, bản vendor và cache của cargo
+/target/
+/vendor/
+/.cargo/
+/.cargo-home/
+
+# Dữ liệu của người dùng, do app tạo cạnh Cargo.toml khi chạy từ target\
+/data/
+/logs/
+/recordings/
+/updates/
+/screenshots/
+
+# File build, gói phát hành, engine và model giọng: không bao giờ đưa lên đây
+*.exe
+*.dll
+*.pdb
+*.lib
+*.vst3
+*.zip
+*.sha256
+*.wav
+*.bin
+*.toml.bak
+
+# Ghi chú nội bộ
+/CLAUDE-PROMPT-*.md
+/*-PLAN.md
+/*-ENQUIRY.md
+/NineVox-SPEC.md
+
+# Trình soạn thảo
+/.vscode/
+/.idea/
