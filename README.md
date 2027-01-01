@@ -1,1183 +1,522 @@
-# NineVox 0.6
+# NineVox 0.6.1
 
-**Tiếng Việt** · [English](README.en.md)
+**English** · [Tiếng Việt](README.vi.md)
 
-Khử noise và chỉnh giọng thời gian thực cho micro trên Windows:
+Real-time noise reduction and voice shaping for your microphone on Windows. Everything runs on your PC; your audio and
+settings are never sent anywhere. NineVox goes online only to [look for a new version](#updates).
 
 ```text
-Micro thật -> NineVox -> CABLE Input  ~~(VB-CABLE)~~>  CABLE Output -> Discord / OBS / app họp
+Real microphone -> NineVox -> CABLE Input  ~~(VB-CABLE)~~>  CABLE Output -> Discord / OBS / meeting app
 ```
 
-**NineVox xuất tới `CABLE Input` (hoặc `CABLE In 16 Ch`). Trong Discord/OBS, chọn `CABLE Output` làm
-microphone.**
+![The NineVox main screen](docs/desk-en.png)
 
-![Màn hình chính của NineVox](docs/desk-vi.png)
+**[Download the latest version](https://github.com/Nanichoke/NineVox/releases/latest)** · Windows 11 64-bit · free and open source under the [MIT License](LICENSE)
 
-**[Tải bản mới nhất](https://github.com/Nanichoke/NineVox/releases/latest)** · Windows 11 64-bit · miễn phí, mã nguồn mở theo [giấy phép MIT](LICENSE)
+- RNNoise noise reduction, rumble filter, gate, 10-band EQ, compressor, and limiter.
+- DSP voice changer with deep and female voices. The AI female voice is experimental and comes with **no engine or model**; you download and set those
+  up yourself.
+- Live listening, A/B comparison, profiles, global hotkeys, tray icon, and English and Vietnamese interfaces.
 
-- Khử noise RNNoise, giảm ù, gate, EQ 10 band, compressor và limiter, chạy ngay trên máy của bạn.
-- Đổi giọng bằng DSP: giọng trầm và giọng nữ. Giọng nữ AI là phần thử nghiệm, **không kèm engine hay model**; bạn tự tải và tự cấu hình.
-- Nghe thử trực tiếp, so sánh A/B, profile, phím tắt, tray, tiếng Việt và tiếng Anh.
+This page covers setup and daily use. The [Vietnamese README](README.vi.md) has the full details.
 
-### Cài đặt
+New in 0.6.0: the main screen is a [studio desk](#the-studio-desk). Only the interface changed. The sound, latency, profiles, voice library,
+settings, and all four color combinations are the same as in 0.5.1.
 
-1. Cài [VB-CABLE](https://vb-audio.com/Cable/) rồi khởi động lại máy. NineVox không kèm và không tự cài VB-CABLE.
-2. Tải file `NineVox-…-windows-x64.zip` ở [trang phát hành](https://github.com/Nanichoke/NineVox/releases/latest), giải nén vào một thư mục riêng mà bạn ghi
-   được, ví dụ `D:\NineVox`. Đừng để trong `Program Files`: NineVox lưu cấu hình ngay cạnh file exe.
-3. Mở `ninevox.exe`, rồi làm theo [Dùng nhanh](#dùng-nhanh).
-4. Trong **Discord**: Cài đặt người dùng > Giọng nói & Video > Thiết bị đầu vào, chọn **CABLE Output** và tắt khử noise của Discord (Krisp). Trong **OBS**: thêm nguồn
-   Audio Input Capture và chọn **CABLE Output**.
+New in 0.6.1: you can [adjust three things right on the desk](#adjust-things-on-the-desk). Press the round button on the microphone to turn the
+voice changer on or off, drag the ring to set RNNoise, and drag the faders to change the EQ. **Color**
+in Settings now offers NineVox, Green, and Blue. **Start/Stop** is now on the desk's monitor, **Profile** is at the bottom left, and
+**Diagnostics** is at the bottom right. Settings can [check for updates](#updates). The sound processing is unchanged.
 
-File exe chưa có chữ ký số nên Windows SmartScreen có thể cảnh báo ở lần mở đầu. Hãy chỉ tải từ trang phát hành ở trên, và so mã SHA-256 với file `.sha256` đi kèm nếu muốn
-chắc chắn: `Get-FileHash NineVox-0.6.1-windows-x64.zip`.
+## 1. Install VB-CABLE
 
-## Các bản
+NineVox needs a virtual audio cable to pass your voice to other apps, and does not install one for you.
 
-Bản 0.2 làm lại toàn bộ giao diện, thêm profile, tray và phím tắt. Đường âm thanh, DSP và các giá trị
-mặc định giữ nguyên như 0.1. Bản 0.2.1 chuyển phần vẽ cửa sổ sang DirectX 12 để cửa sổ không còn trắng khi
-điều khiển từ xa; đường tiếng, cấu hình, profile và phím tắt không đổi. Bản 0.2.2 thêm bảng màu hồng lửa.
-Bản 0.2.3 thêm giao diện **tiếng Anh** và gộp màu còn hai lựa chọn: **Theo Windows** và **NineVox**; đường tiếng
-và cách vẽ cửa sổ giữ nguyên. Bản 0.2.4 sửa lỗi đặt phím tắt: giữ Ctrl, Alt hoặc Shift trước rồi mới nhấn phím chính.
-Bản 0.2.5 cho phép phím tắt có **hai phím chính**, như `Ctrl+U+I`.
+1. Download VB-CABLE from <https://vb-audio.com/Cable/>.
+2. Extract the ZIP file, then run the setup program as administrator.
+3. Restart your PC.
 
-Bản 0.3.0 thêm [**nghe thử trực tiếp**](#nghe-thử-trực-tiếp): nghe ngay trong tai nghe đúng tiếng NineVox gửi đi, trong
-lúc chỉnh EQ và khử noise. DSP, giá trị mặc định, profile và phím tắt không đổi.
+## 2. Start NineVox
 
-Bản 0.3.1 giảm [độ trễ nghe thử](#độ-trễ-nghe-thử), từ khoảng 80 ms xuống khoảng 65 ms trên máy đã đo. Đường gửi
-Discord/OBS không đổi.
+1. Download `NineVox-…-windows-x64.zip` from the [releases page](https://github.com/Nanichoke/NineVox/releases/latest).
+2. Extract it to a folder of its own that you can write to, such as `D:\NineVox`. Avoid `Program Files`, because NineVox keeps its settings next to
+   the exe.
+3. Open `ninevox.exe`.
 
-Bản 0.3.2 làm [các preset và thanh EQ đơn giản](#eq) mạnh và khác nhau rõ hơn. Thanh bạn đã tự kéo giữ nguyên tiếng khi
-[nâng cấp](#nâng-cấp-từ-031), PEQ chỉnh tay (Custom) không đổi. Các phần DSP khác, thiết bị và nghe thử cũng không đổi.
+The exe is not code-signed, so Windows SmartScreen may warn you the first time. Download only from the releases page above. To check the file, compare the
+output of `Get-FileHash NineVox-0.6.1-windows-x64.zip` with the `.sha256` file next to it.
 
-Bản 0.3.3 thêm profile và chỗ ghi [**soundtest bàn phím**](#soundtest-bàn-phím): file WAV 48 kHz 24-bit, không qua khử noise
-của NineVox hay của Windows. Tiếng gửi Discord/OBS, EQ, nghe thử và các profile cũ không đổi.
-
-Bản 0.4.0 thêm [**đổi giọng**](#đổi-giọng) bằng DSP: giọng trầm và giọng nữ nhanh, trong trang **Đổi giọng**. Mặc định tắt;
-khi tắt, tiếng và độ trễ giống hệt 0.3.3. Thư viện giọng lúc đó chưa có.
-
-Bản 0.4.1 cho **Âm lượng nghe** lên tới **+12 dB** khi [nghe thử](#nghe-thử-trực-tiếp) quá nhỏ. Phần tăng chỉ có ở tai nghe;
-tiếng gửi Discord/OBS, bản ghi, Output gain và độ trễ không đổi. Âm lượng bạn đang đặt được giữ nguyên.
-
-Bản 0.5.0 thêm phần nối cho [**giọng nữ AI (thử nghiệm)**](#giọng-nữ-ai-thử-nghiệm): một tiến trình phụ `ninevox-beatrice.exe` chạy
-engine tách hẳn khỏi đường tiếng, kèm fallback và số đo. **NineVox không kèm engine hay model.** Khi giọng AI tắt, tiếng và độ trễ
-giống 0.4.1.
-
-Bản 0.5.1 mở [**Thư viện giọng**](#thư-viện-giọng) cho giọng nữ AI: giữ nhiều model, mỗi model nhớ giọng và các thanh của riêng nó, đổi
-model khi đang nói, và tự tìm lại engine hay model khi ổ đĩa đổi chữ. Thư viện chỉ nhớ đường dẫn, không chép và không xóa model.
-Khử noise, EQ, giọng DSP, nghe thử và soundtest không đổi.
-
-Bản 0.6.0 đổi màn hình chính thành [**bàn phòng thu**](#bàn-phòng-thu): bấm vào màn hình, mic, mixer hay bảng giảm tiếng ồn để chỉnh món đó.
-Bản này chỉ đổi giao diện: tiếng, độ trễ, profile, thư viện giọng, cấu hình và bốn tổ hợp màu giữ nguyên.
-
-Bản 0.6.1 cho [chỉnh ngay trên bàn](#chỉnh-ngay-trên-bàn): nút tròn trên mic bật tắt đổi giọng, kéo vòng tròn để chỉnh RNNoise, kéo cần gạt để
-chỉnh EQ. Mục **Màu** giờ có ba tông [NineVox, Xanh lá và Xanh dương](#bảng-màu), không còn Theo Windows; cuối trang Cài đặt có thẻ [Giới thiệu](#giấy-phép) và [Cập nhật](#cập-nhật). **Start/Stop** nằm ngay trên màn hình của bàn, **Profile** ở góc dưới bên
-trái, **Chẩn đoán** ở góc dưới bên phải. Cách xử lý tiếng không đổi.
-
-## Chạy
-
-Bản tải về: mở thẳng `ninevox.exe`. Chạy từ mã nguồn thì cần [Rust](https://rustup.rs/) 1.95 trở lên với MSVC; thoát bản NineVox đang chạy trước (chuột phải
-icon tray > **Thoát**), vì Windows khóa file exe đang dùng.
+To build from source instead, install [Rust](https://rustup.rs/) 1.95 or later with MSVC. Exit any copy that is already running (right-click the tray
+icon and choose **Exit**), then:
 
 ```powershell
-cd "<thư mục NineVox>"
+cd "<NineVox folder>"
 cargo run --release
 ```
 
-Sau khi build, file nằm ở `target\release\ninevox.exe`.
+After building, the program is at `target\release\ninevox.exe`.
 
-| Tham số | Tác dụng |
+| Option | What it does |
 |---|---|
-| `--tray` | Mở thẳng xuống tray, không hiện cửa sổ |
-| `--opaque` | Cửa sổ đặc, không bật kính của Windows. Dùng khi cửa sổ hiện sai: `ninevox.exe --opaque` |
+| `--tray` | Starts in the tray without showing the window |
+| `--opaque` | Uses a solid window without the Windows glass effect. Try it if the window looks wrong |
 
-Cài VB-CABLE khi NineVox đang mở thì bấm **Làm mới** ở trang Thiết bị.
+To change the language, open **Settings** (**Cài đặt** in Vietnamese) and pick **English** in the first row. A new
+installation follows Windows: Vietnamese if Windows is in Vietnamese, English otherwise.
 
-## Dùng nhanh
+## 3. Choose your devices
 
-1. Vào **Thiết bị** ở hàng trên cùng, chọn micro và đầu ra. Bấm **Về bàn**, rồi bấm **Start** ở phần dưới của màn hình.
-2. Bấm vào chỗ khác trên màn hình để mở **Tổng quan**. Nói bình thường và chỉnh **Input gain** để đỉnh đầu vào ở khoảng -20 tới -6 dB.
-3. Bấm **A · Gốc** và **B · Đã xử lý** ở mép bàn, bên trái nút Mute, để so sánh. Hai đường trễ bằng nhau nên không lệch tiếng.
-4. **Ghi A/B 10 giây** lưu cùng một đoạn thành hai file `-goc.wav` và `-daxuly.wav`.
-5. Chỉnh sai thì bấm nút hoàn tác ở góc trên bên phải hoặc Ctrl+Z. Mỗi lần kéo thanh trượt là một bước.
+1. Open **Devices**.
+2. Under **Real microphone**, select your physical microphone.
+3. Under **Output (CABLE Input)**, select **CABLE Input** or **CABLE In 16 Ch**.
+4. Press **Back to desk**, then press **Start** at the bottom of the monitor.
+5. Click anywhere else on the monitor to open **Overview**. Speak normally and adjust **Input gain** until input peaks fall between -20 and -6 dB.
 
-Nếu Discord đang bật khử noise riêng (Krisp), hãy tắt nó khi đánh giá NineVox: hai bộ khử noise chồng
-nhau dễ làm méo giọng.
+## 4. Set up Discord or OBS
 
-## Bàn phòng thu
+**NineVox plays into CABLE Input. Your other apps listen to CABLE Output.**
 
-App mở ra ở bàn. Mỗi món trên bàn cho thấy trạng thái thật. Bấm nhãn có dấu **›** của món nào thì mở trang của món đó.
+- **Discord**: open User Settings > Voice & Video and set the input device to **CABLE Output**. Turn off Discord's own
+  noise suppression (Krisp), because two noise reducers in a row can distort your voice.
+- **OBS**: add an Audio Input Capture source and select **CABLE Output**.
+- **Meeting apps**: select **CABLE Output** as the microphone.
 
-| Món | Cho thấy | Nhãn mở trang |
+Keep NineVox running while you talk. If you close the window, choose **Hide to tray** to keep the audio going; if you
+exit, the microphone goes silent in those apps.
+
+## The studio desk
+
+NineVox opens on the desk. Each item shows its real state. Click an item's label, the one with **›**, to open its page.
+
+| Item | What it shows | Label opens |
 |---|---|---|
-| **Màn hình** ở giữa phía sau | Đang chạy hay đã dừng, mức vào/ra, đường tiếng Mic → Noise → Giọng → EQ → CABLE Output, độ trễ, tải DSP, cảnh báo | **Tổng quan** |
-| **Mic** bên trái | Giọng đang chọn và tình trạng của nó | **Đổi giọng** và thư viện giọng |
-| **Mixer** ở giữa | Preset, mức của từng band, và đường mờ là đường EQ tổng | **EQ** |
-| **Bảng** bên phải mixer | Mức RNNoise, gate và giảm ù | **Giảm tiếng ồn** |
+| **Monitor**, at the back | Running or stopped, input and output levels, the path Mic → Noise → Voice → EQ → CABLE Output, latency, DSP load, alerts | **Overview** |
+| **Microphone**, on the left | The voice you picked and its state | **Voice changer** and the voice library |
+| **Mixer**, in the middle | The preset, the level of each band, and a faint line for your overall EQ curve | **EQ** |
+| **Panel** to the right of the mixer | RNNoise amount, gate, and rumble reduction | **Noise reduction** |
 
-### Chỉnh ngay trên bàn
+### Adjust things on the desk
 
-- **Nút tròn trên mic** bật tắt đổi giọng ngay, với đúng giọng, engine và model đang chọn. Nút tô màu khi giọng đó thật sự đang được gửi đi; đang
-  chờ, đang nạp hay có lỗi thì chỉ có viền màu. Bật giọng AI mà còn thiếu engine hoặc model thì bàn báo ngay lý do và người nghe đang nhận
-  gì thay vào. Muốn chọn giọng hay sửa lỗi, bấm thẻ **Đổi giọng** dưới mic.
-- **Kéo quanh vòng tròn** ở bảng giảm tiếng ồn để chỉnh RNNoise từ 0 tới 100 %. Gate và Giảm ù không đổi. RNNoise đang tắt thì vòng
-  khóa; bật lại ở trang **Giảm tiếng ồn**.
-- **Kéo cần gạt** lên xuống để chỉnh band EQ, tối đa ±18 dB như trên trang EQ. **Bấm đúp** đưa riêng band đó về 0 dB.
+- **The round button on the microphone** turns the voice changer on or off at once, with the voice, engine, and model you already picked. The
+  button is filled only while that voice is really being sent. While it is waiting, loading, or has a problem, only its outline is colored. If you
+  turn on the AI voice and the engine or model is missing, the desk tells you why and what listeners get instead. To pick a voice or fix a
+  problem, click the **Voice changer** card below the microphone.
+- **Drag around the ring** on the noise panel to set RNNoise from 0 to 100 %. Gate and rumble reduction stay as they are. If RNNoise is off, the
+  ring is locked; turn RNNoise on from the **Noise reduction** page.
+- **Drag a fader** up or down to change an EQ band by up to ±18 dB, the same range as the EQ page. **Double-click** sets only that band to 0 dB.
 
-| Cách tinh chỉnh | Vòng RNNoise | Cần gạt EQ |
+| Fine adjustment | RNNoise ring | EQ fader |
 |---|---|---|
-| Lăn chuột khi đang rê ở trên | 2 % mỗi nấc | 0,5 dB mỗi nấc |
-| Phím mũi tên, sau khi bấm hoặc Tab tới | 1 % | 0,1 dB (lên, xuống); trái, phải để sang cần bên cạnh |
+| Mouse wheel while hovering | 2 % per notch | 0.5 dB per notch |
+| Arrow keys, after you click it or Tab to it | 1 % | 0.1 dB (up, down); left and right move to the next fader |
 
-Mỗi cần gạt là một band thật của PEQ, nên số trên bàn và ở trang EQ luôn bằng nhau. Số dưới cần là tần số gần đúng; rê chuột để xem cần đó
-đang chỉnh band nào. Với PEQ mặc định:
+Each fader is a real PEQ band, so the desk and the EQ page always show the same number. The label under a fader is an approximate frequency;
+hover over the fader to see which band it changes. With the default PEQ:
 
-| Cần gạt | 63 | 125 | 250 | 500 | 1k | 2k | 4k | 8k | 16k |
+| Fader | 63 | 125 | 250 | 500 | 1k | 2k | 4k | 8k | 16k |
 |---|---|---|---|---|---|---|---|---|---|
 | Band | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 9 | 10 |
-| Tần số (Hz) | 80 | 160 | 320 | 640 | 1250 | 2500 | 4000 | 9000 | 12000 |
+| Frequency (Hz) | 80 | 160 | 320 | 640 | 1250 | 2500 | 4000 | 9000 | 12000 |
 
-- Band 8 (6300 Hz) chỉ chỉnh ở trang EQ. Mức của nó vẫn thấy được trên đường mờ.
-- Kéo cần khi đang dùng preset đơn giản thì preset chuyển thành **Custom**, bắt đầu từ đúng tiếng đang nghe. Bộ Custom trước đó bị thay, như khi sửa
-  trong PEQ; hoàn tác để lấy lại.
-- Preset đơn giản không có band ở gần 125 Hz và 1 kHz. Kéo hai cần đó thì một band đang trống của PEQ được đặt vào đúng tần số này.
+- Band 8 (6300 Hz) can be changed only on the EQ page. Its effect still shows in the faint line.
+- If you drag a fader while a simple preset is in use, the preset switches to **Custom**, starting from the sound you have now. This replaces your
+  earlier Custom bands, as editing the PEQ does; undo brings them back.
+- The simple presets have no band near 125 Hz or 1 kHz. Dragging either of those faders puts an unused PEQ band at that frequency.
 
-Mọi thay đổi trên bàn tự lưu, hiện dấu `*` ở profile và hoàn tác được. Một lần kéo, hay một loạt lăn chuột liền nhau, là một bước hoàn tác.
+Changes made on the desk are saved automatically, mark the profile with `*`, and can be undone. One drag, or one quick run of wheel steps, is one
+undo step.
 
-### Start và Stop
+### Start and Stop
 
-Nút nằm ở phần dưới của màn hình, dưới sơ đồ đường tiếng. Đang dừng thì nút ghi **Start** và tô màu nhấn; đang chạy thì nút ghi **Stop**.
-Bấm nút chỉ bật tắt đường tiếng, không mở trang Tổng quan. Chưa chọn đủ micro và đầu ra thì nút mờ đi.
+The button is at the bottom of the monitor, below the signal path. It reads **Start** in the accent color while
+NineVox is stopped, and **Stop** while it is running. It only starts or stops the audio; it does not open Overview. It is dimmed until you
+have picked both a microphone and an output.
 
-Trang mở ra che mất màn hình, nên ở đó nút này nằm cuối hàng **Về bàn**.
+Other pages cover the monitor, so there the button is at the right end of the **Back to desk** row.
 
-### Nút ở mép bàn
+### Keys at the front edge
 
-Các nút này có ở mọi trang, luôn cùng một chỗ:
+These keys stay in the same place on every page:
 
-- **Nghe thử** nằm ở giữa, trên cùng. Bên trái nút là trạng thái: đang tắt, hay đang nghe A hoặc B. Nghe thử khi đang Mute thì bên phải hiện
-  **Discord đang Mute, chỉ bạn nghe**.
-- **Mute** là nút lớn nhất, ngay dưới Nghe thử. Khi tắt mic, nút đổi màu và ghi **Đang tắt mic**.
-- **A · Gốc** và **B · Đã xử lý** nằm sát bên trái Mute. Bên đang gửi đi là bên sáng.
-- **Profile** ở góc trái, ghi tên profile đang dùng. Bấm để chọn profile khác hoặc mở **Quản lý profile…**. Dấu `*` là đã sửa
-  mà chưa lưu vào profile.
-- **Chẩn đoán** ở góc phải, mở trang số liệu đường tiếng.
+- **Listen** is at the top, in the center. The text on its left says whether listening is off, or whether you hear A or B. If you listen while muted, the
+  right side says **Discord is muted, only you hear this**.
+- **Mute** is the largest key, just below Listen. While your mic is muted, it changes color and reads **Muted**.
+- **A · Original** and **B · Processed** are directly to the left of Mute. The lit one is what you are sending.
+- **Profile** is in the left corner and shows the current profile. Click it to pick another one or to open **Manage profiles…**. A `*`
+  means you have changes that are not saved to the profile.
+- **Diagnostics** is in the right corner and opens the audio measurements.
 
-Trang mở ra trong cùng cửa sổ. Bấm **Về bàn** ở góc trên bên trái để quay lại, hoặc sang thẳng ba món kia bằng các nút cùng hàng.
-**Thiết bị**, **Profile**, **Cài đặt**, hoàn tác và độ trễ luôn ở hàng trên cùng. Cửa sổ hẹp thì các nút mở trang chỉ còn icon; rê
-chuột để xem tên.
+Pages open in the same window. **Back to desk** at the top left takes you back, and the buttons in the same row jump straight to the other
+desk items. **Devices**, **Profiles**, **Settings**, undo, and the latency are always in the top row. In a narrow window the page
+buttons show only icons; hover over one to see its name.
 
-- **Mic chỉ ghi "đang chạy" khi giọng đó thật sự đang được gửi đi.** Giọng AI đang nạp, thiếu file, lỗi hay đang dùng tiếng dự phòng thì mic ghi
-  đúng như vậy. Đang ở A thì mic ghi **đang gửi giọng gốc (A)**.
-- Chưa Start thì màn hình không có số đo nào.
-- Dùng được bằng bàn phím: Tab để đi qua từng món, Enter hoặc Space để bấm, mũi tên để chỉnh vòng RNNoise và cần gạt.
+- **The microphone says "running" only while that voice is really being sent.** If the AI voice is loading, missing files, stopped by an error,
+  or replaced by the fallback, it says so. On A it says **sending your voice (A)**.
+- The monitor shows no measurements until audio is running.
+- The desk works from the keyboard: press Tab to move between items, Enter or Space to press one, and the arrow keys to adjust the ring and faders.
 
-## Nghe thử trực tiếp
+## 5. Listen to yourself
 
-Nghe chính giọng mình qua tai nghe, đúng như tiếng NineVox gửi đi, để chỉnh EQ và khử noise bằng tai.
+Hear exactly what NineVox sends, through your headphones, while you adjust EQ and noise reduction.
 
-1. **Đeo tai nghe trước.** Nghe qua loa thì micro thu lại tiếng loa, gây vang hoặc hú.
-2. Ở **Tổng quan**, thẻ **Nghe thử trực tiếp**, chọn **Tai nghe để nghe thử**. Chọn ở trang **Thiết bị** cũng được.
-3. Bấm **Nghe thử** ở đó hoặc ở mép bàn. Nếu đường tiếng đang dừng, NineVox tự Start.
-4. Để **Âm lượng nghe** ở mức vừa phải rồi tăng dần. Mặc định là -12 dB, khoảng chỉnh từ -40 tới +12 dB. Vạch nhỏ trên thanh
-   là 0 dB, đúng mức gửi đi.
-5. Chỉnh EQ, khử noise hoặc bấm A/B: nghe thấy thay đổi ngay. Nút **Nghe thử** ở mép bàn có ở mọi trang.
+1. **Put on headphones first.** With speakers, the microphone picks up the sound again and can echo or howl.
+2. On **Overview**, find **Listen live** and choose your headphones. You can also choose them in **Devices**.
+3. Press **Listen** there or at the front edge of the desk. If audio is stopped, NineVox starts it for you.
+4. Begin with a low **Listening volume** and raise it slowly. The default is -12 dB; the range is -40 to +12 dB. The small mark
+   on the slider is 0 dB, the level being sent.
+5. Change EQ, noise reduction, the voice changer, or A/B and hear the difference at once. The **Listen** key at
+   the front edge is on every page.
 
-- **Mute không tắt nghe thử.** Mute chỉ làm im tiếng gửi Discord/OBS; bạn vẫn nghe được mình. Muốn thôi nghe thì tắt
-  nghe thử.
-- Tiếng nghe được lấy sau A/B, Output gain và limiter. Âm lượng nghe là riêng, không đổi mức gửi đi.
-- **Trên 0 dB là phần tăng thêm, chỉ ở tai nghe.** Limiter riêng của nhánh nghe giữ đỉnh dưới trần của **Limiter** (mặc định
-  -1 dBFS), nên tiếng to không bị vỡ. Giọng đã to sẵn thì limiter ghìm lại, nên nghe tăng ít hơn số dB ghi trên thanh.
-- **Tăng từ từ và đeo tai nghe.** Ở +12 dB, một tiếng gõ hay tiếng hét có thể rất lớn. Với loa ngoài, mỗi dB tăng thêm làm dễ
-  hú hơn; limiter chỉ giữ tiếng hú không vỡ, không ngăn được hú.
-- Nghe thử nhỏ hơn mic test của Discord không có nghĩa là NineVox gửi sai mức: Discord có thể tự tăng âm lượng micro. Xem
-  đỉnh đầu ra ở **Tổng quan** để biết mức gửi thật.
-- Mỗi lần mở app, nghe thử luôn tắt. App chỉ nhớ tai nghe và âm lượng, và hai thứ này không nằm trong profile.
-- Bấm Stop thì nghe thử tắt theo. Tắt nghe thử hoặc đổi tai nghe không làm gián đoạn tiếng gửi đi.
-- Không chọn được CABLE hay đầu ra chính làm tai nghe, vì tiếng sẽ bị gửi hai lần hoặc quay vòng. App ghi lý do ở đó.
-- Rút tai nghe khi đang nghe: nghe thử báo lỗi và dừng, Discord vẫn nhận tiếng bình thường. Cắm lại rồi bấm **Nghe thử**.
-- Bạn nghe mình **hơi trễ**, như có tiếng vọng rất ngắn: khoảng 65 ms trên máy đã đo, máy khác có thể khác. Số của máy
-  bạn hiện ngay dưới nút. Độ trễ này không cộng vào tiếng gửi đi.
-- Menu tray cũng có mục **Nghe thử qua tai nghe**.
+- **Mute does not stop listening.** Mute silences only what Discord or OBS receives, so you still hear yourself. To stop
+  hearing yourself, turn listening off.
+- You hear the sound after A/B, Output gain, and the limiter. Listening volume does not change the level you send.
+- **Above 0 dB is extra boost, in your headphones only.** What Discord, OBS, and recordings get stays the same. Listening has its
+  own limiter, which keeps peaks under the **Limiter** ceiling (-1 dBFS by default) so loud sound does not break up. If your
+  voice is already loud, the limiter holds it back and the boost sounds smaller than the number on the slider.
+- **Raise it slowly, with headphones on.** At +12 dB a knock or a shout can be very loud. With speakers, every extra dB makes
+  howling more likely; the limiter does not prevent it.
+- If listening is quieter than Discord's mic test, NineVox is not necessarily sending the wrong level: Discord may be raising
+  your microphone volume by itself. Check the output peak on **Overview** for the level you send.
+- Listening is always off when NineVox opens. Only the headphones and volume are remembered, and profiles do not include
+  them.
+- **Stop** also turns listening off. Turning listening off or changing headphones never interrupts what you send.
+- You cannot listen on VB-CABLE or on the main output, because your voice would be sent twice or loop back.
+- If the headphones are unplugged, listening stops with an error and Discord keeps getting your voice. Plug them back in
+  and press **Listen**. NineVox does not switch to another device, so your voice never comes out of the speakers
+  unexpectedly.
+- You hear yourself **slightly late**, like a very short echo. See below for how late. This delay is not added to what you
+  send.
+- NineVox has no feedback protection and cannot always tell speakers from headphones.
 
-## Soundtest bàn phím
+### How late you hear yourself
 
-Ghi tiếng phím để so sánh bàn phím, switch hay keycap. Đây là để ghi file, không phải để gửi tiếng phím qua Discord.
+NineVox shows the delay from microphone to headphones next to the **Listen** button, and each part of it in
+**Diagnostics**. Measured on December 29, 2026 with a USB microphone and a USB DAC that both only allow a 10 ms period:
 
-1. Chọn profile **Soundtest bàn phím** (cấu hình tạo bằng tiếng Anh thì tên là **Keyboard Sound Test**). Thẻ soundtest hiện
-   ở đầu cột phải trang **Tổng quan**.
-2. Bấm **Start**. Bấm **Mute** nếu không muốn Discord/OBS nghe tiếng phím; file vẫn có tiếng.
-3. Chọn **10**, **30** hoặc **60 giây**, gõ nhãn nếu muốn, ví dụ `Q1 HMX Violet`.
-4. Bấm **Ghi soundtest** và rời tay khỏi chuột. App đếm ngược 3 giây rồi ghi; bấm **Hủy** trong lúc đó thì không có file nào.
-5. Để yên vài giây đầu cho có tiếng nền, rồi gõ. Lúc này cửa sổ NineVox không nhận phím gõ.
-6. App dừng khi đủ giờ, hoặc khi bạn bấm **Dừng và lưu**. Kết quả có tên file, định dạng, đỉnh và RMS tính trên chính các mẫu
-   trong file.
-
-Đỉnh của phím mạnh nhất nên ở khoảng -12 tới -6 dBFS. Ghi thử một lần, chỉnh **Input gain** theo đỉnh trong kết quả rồi ghi
-lại. Giữ nguyên gain và vị trí micro giữa các file muốn so sánh.
-
-**Tiếng trong file đi qua đâu.** Với profile soundtest, chỉ có Input gain và limiter trần -1 dBFS. Không normalize, không
-dither, không cắt khoảng lặng, không khử noise. Dưới trần thì limiter không đổi mẫu nào. Output gain, Mute và nghe thử không ảnh
-hưởng tới file. Đổi gain hay profile giữa chừng cũng không, vì thông số được chốt lúc bấm ghi.
-
-**Hiệu ứng của Windows.** Windows 11 có thể tự khử noise micro trước khi tiếng tới bất kỳ ứng dụng nào. Trên máy đã đo, luồng
-micro thường có tiếng nền tụt dần từ -89 xuống dưới -170 dBFS; luồng RAW giữ nguyên quanh -68 dBFS. Vì vậy khi ghi bản trung
-thực, NineVox mở thêm một luồng RAW của micro để bỏ qua các hiệu ứng đó, và đóng lại khi ghi xong. Đồng hồ mức trên Tổng quan
-vẫn đo luồng thường, nên có thể thấp hơn đỉnh trong file. Micro không hỗ trợ RAW thì app vẫn ghi từ luồng thường và báo rõ
-trong kết quả.
-
-**Số kênh.** File theo đúng số kênh của micro: một kênh thì mono, hai kênh khác nhau thì stereo. Hai kênh giống hệt nhau thì
-chỉ ghi một. Kết quả luôn ghi mono hay stereo và lý do.
-
-**Tên file.** `recordings\ninevox-YYYYMMDD-HHMMSS-keyboard.wav`, thêm `-<nhãn>` nếu có. Ký tự Windows không cho dùng được thay
-bằng `-`, nhãn dài tối đa 40 ký tự, và không bao giờ ghi đè file cũ.
-
-- Bật lại khử noise, gate, EQ, compressor hoặc giảm ù thì thẻ báo file không còn là bản trung thực. Khi đó tiếng lấy sau phần
-  xử lý và luôn là mono.
-- Bấm Stop, rút micro hay ổ đĩa đầy giữa chừng: file giữ phần đã ghi, và kết quả ghi **Bị ngắt giữa chừng** kèm lý do.
-- Muốn ghi mà không đổi profile: bấm **Soundtest bàn phím** trong thẻ **Ghi thử**.
-- **Ghi A/B 10 giây** và ghi thử 10 giây vẫn như trước: mono, 16-bit.
-
-## Đổi giọng
-
-Đổi giọng ngay khi đang nói. Discord/OBS, nghe thử và bản ghi đều nhận đúng giọng đã đổi.
-
-1. Đeo tai nghe, bấm thẻ **Đổi giọng** dưới mic trên bàn, bấm **Nghe thử**.
-2. Bật **Bật đổi giọng**, chọn **Giọng trầm** hoặc **Giọng nữ nhanh (DSP)**, rồi chọn một preset.
-3. Vừa nói vừa kéo thanh; bấm **A · Gốc** và **B · Đã xử lý** để so sánh. A là giọng thật của bạn.
-
-Khi đang đổi giọng, header ghi thêm **giọng trầm** hoặc **giọng nữ DSP** cạnh "đang chạy". Nút tròn trên mic và mục **Đổi giọng** ở tray
-bật tắt nhanh giọng đang chọn. Hoàn tác dùng được như với các thông số khác.
-
-| Giọng trầm | Độ trầm | Độ rõ | Độ dày ngực | Cao độ | Formant |
-|---|---|---|---|---|---|
-| **Trầm tự nhiên** | 45 | 35 | 15 | -2,25 bán cung | -1,1 bán cung |
-| **Trầm ấm** | 60 | 20 | 60 | -3,0 | -1,4 |
-| **Trầm radio** | 75 | 70 | 40 | -3,75 | -1,8 |
-
-| Giọng nữ nhanh | Cao độ | Độ nữ (formant) | Độ sáng | Formant |
-|---|---|---|---|---|
-| **Nữ nhẹ** | +5 bán cung | 40 | 30 | +1,6 bán cung |
-| **Nữ sáng** | +7 | 60 | 55 | +2,4 |
-| **Anime/vui** | +10 | 85 | 70 | +3,4 |
-
-- **Độ trầm** hạ cao độ, formant và chỉnh EQ cùng lúc. Trên 100 (tối đa 150, tức -7,5 bán cung) là khoảng mở rộng: dấu dễ méo,
-  tiếng dễ ù. Cao độ giọng nữ trên 9 bán cung cũng vậy, và dễ thành giọng sóc chuột. App hiện cảnh báo ở cả hai khoảng này.
-- **Giọng nữ nhanh là DSP, không phải AI**: nó nâng cao độ và làm khoang miệng nghe nhỏ lại, nên có thể nghe giả.
-- **Độ trễ**: thêm 15 ms khi bật, 0 ms khi tắt. A và B cùng trễ như nhau nên bấm qua lại không lệch tiếng.
-- Lúc bật và lúc tắt, giọng chuyển êm trong chưa tới nửa giây. Nếu đang ngân một nốt, bạn có thể nghe cao độ hơi uốn.
-- Profile nhớ cả việc bật hay tắt. **Game**, **Họp**, **Stream** và **Soundtest bàn phím** luôn tắt. Muốn có profile giọng riêng: bật,
-  chỉnh xong rồi tạo profile mới.
-- Mở app thì đổi giọng luôn tắt, trừ khi profile đang dùng đã lưu nó bật. Các thanh vẫn giữ như lúc bạn đóng app.
-- **Dùng có trách nhiệm**: không giả làm người khác hay lừa người nghe.
-
-Đổi giọng nghe rõ nhất khi chỉ có một người nói và ít tiếng nền. Xem thêm [Giới hạn đã biết](#giới-hạn-đã-biết).
-
-## Giọng nữ AI (thử nghiệm)
-
-NineVox gửi giọng đã khử noise sang `ninevox-beatrice.exe`; tiến trình này nạp engine và model **do bạn tự tải**, rồi trả giọng mới về.
-Trạng thái ở bản 0.5.1: **Beatrice VST3 2.0.0-rc.3 với model JVS đã chạy được trong NineVox trên một máy thử**, xem [số đo](#độ-trễ-và-tải).
-Đó là số đo máy, không phải nhận xét về giọng: chất giọng, độ rõ chữ và dấu tiếng Việt thì chính bạn phải nghe.
-
-### Cần có gì
-
-| Phần | Ở đâu | Lưu ý |
+| Latency setting | 0.3.0, measured | 0.3.1, measured |
 |---|---|---|
-| `ninevox-beatrice.exe` | Build cùng NineVox, nằm cạnh `ninevox.exe` | Code của NineVox, không chứa Beatrice |
-| Engine: **Beatrice VST3** cho Windows 64-bit | Bạn tự tải từ trang chính thức <https://prj-beatrice.com/> | NineVox chỉ nạp plugin tên Beatrice của Project Beatrice, không chạy VST khác |
-| Model Beatrice 2, ví dụ JVS | Bạn tự tải và tự đọc điều khoản | Model JVS chỉ dùng cá nhân, phi thương mại |
+| Balanced | 83 ms | 65 ms |
+| Low | 81 ms | 65 ms |
 
-NineVox không tải, không chép và không đóng gói engine hay model. `beatrice.lib` và beatrice-client **không** được dùng: quyền dùng thư viện
-đó chỉ dành cho chính beatrice-client không sửa đổi.
+- **Your numbers depend on your microphone, DAC or headphones, and drivers.** Many USB DACs and headsets do not allow a
+  period shorter than 10 ms. With those, **Low** does not make listening faster than **Balanced**; it only shortens the
+  path to Discord.
+- About 20 of the 65 ms are Windows and the headphone driver. NineVox cannot reduce that part without taking the device
+  away from Discord and games, so it does not try.
+- **Low** has less safety margin. If the audio you send drops out 3 times within 60 seconds, NineVox falls back to
+  Balanced by itself. If only the headphones drop out that often, listening alone keeps about 9 ms more audio in reserve
+  until you turn it off.
+- The measurement ends when Windows reports the sound as played. Delay inside the DAC, and the wireless part of Bluetooth
+  headphones, cannot be measured by NineVox.
+- Version 0.3.0 displayed 88 and 84 ms, slightly more than the real delay. The displayed number now matches the
+  measurement.
 
-### Bật lên
+## Change your voice
 
-1. Giải nén Beatrice VST3 và model ra hai thư mục trên ổ đĩa của máy. Không cần cài vào thư mục VST của Windows.
-2. Mở **Đổi giọng**, chọn **Giọng nữ AI (thử nghiệm)**.
-3. Ở thẻ **Engine giọng AI**, chọn **Beatrice VST3**, rồi chọn **Thư mục engine**. Thẻ này báo ngay nếu thiếu file.
-4. Ở thẻ **Thư viện giọng**, bấm **Thêm model…**, chọn thư mục model, rồi bấm **Dùng**.
-5. Bấm **Nghe thử**, rồi bật **Bật đổi giọng**. Engine nạp khi đường tiếng chạy.
-6. Chọn giọng trong model, chỉnh **Cao độ** và **Formant** khi đang nói.
+New in 0.4.0. The voice changer works while you talk, and Discord, OBS, listening, and recordings all get the changed voice.
+It is off until you turn it on. While it is off, NineVox sounds the same and is as fast as 0.3.3.
 
-Chưa có engine thì chọn **Thử đường truyền**: tiếng của bạn đi qua sidecar rồi về y nguyên. Chế độ này luôn ghi **AI engine chưa kết nối**.
+1. Put on headphones, click the **Voice changer** card below the microphone on the desk, and press **Listen**.
+2. Turn on **Enable voice changer** and choose **Deep voice** or **Fast female voice (DSP)**.
+3. Pick a preset, then move the sliders while you talk.
+4. Press **A · Original** and **B · Processed** to compare. A is your real voice.
 
-Giọng số 1 và cao độ +10 chỉ là điểm khởi đầu, chưa phải mức đã chốt.
+| Direction | Presets | Sliders |
+|---|---|---|
+| **Deep voice** | Natural deep, Warm deep, Radio deep | Depth, Clarity, Chest resonance |
+| **Fast female voice (DSP)** | Light female, Bright female, Anime/fun | Pitch, Formant (female), Brightness |
 
-### Thư viện giọng
+- **The female voice is fast signal processing, not AI.** It can sound fake or like a chipmunk, especially at high settings.
+- **Extended range:** above 100% depth or 9 semitones of pitch, NineVox warns you that the voice may get muddy, distorted, or
+  chipmunk-like.
+- **Latency:** it adds 15 ms while it is on and nothing while it is off. A and B stay in step either way.
+- The header shows **deep voice** or **female voice** while it is on. You can also turn it on or off from the tray menu.
+- Profiles remember it. The built-in **Game**, **Meeting**, **Stream**, and **Keyboard Sound Test** profiles keep it off. To
+  save your own voice, set it up and create a new profile.
+- When NineVox opens, the voice changer is off unless the current profile was saved with it on. Your slider positions are kept.
+- It works best with one person talking and little background noise. Whispering and hoarse or creaky speech change less and can
+  sound rough. S and SH sounds stay as they are.
+- The female presets were tuned with a low speaking voice. If your voice is already high, use less pitch and formant.
+- Do not use it to impersonate someone or deceive listeners.
 
-Thẻ **Thư viện giọng** nằm trong trang **Đổi giọng**. Mỗi mục là một thư mục model trên máy bạn.
+## AI female voice (experimental)
 
-| Việc | Cách làm |
+NineVox can send your cleaned-up voice to a separate process, `ninevox-beatrice.exe`, which loads an AI engine and a model **that you
+download yourself** and returns the changed voice. New in 0.5.1: a [voice library](#voice-library) for several models.
+
+**Current status:** Beatrice VST3 2.0.0-rc.3 with the JVS model runs in NineVox on one test PC; see [the measurements](#latency-and-load).
+Those numbers say nothing about how it sounds. Judge the voice and how clear your words are by listening yourself.
+
+### What you need
+
+| Part | Where it comes from | Note |
+|---|---|---|
+| `ninevox-beatrice.exe` | Built with NineVox, next to `ninevox.exe` | NineVox code. Contains no part of Beatrice |
+| Engine: **Beatrice VST3**, 64-bit Windows | The official site, <https://prj-beatrice.com/> | NineVox loads only Beatrice, not other VST plugins |
+| A Beatrice 2 model, such as JVS | Download it yourself and read its terms | The JVS model is for personal, non-commercial use |
+
+NineVox does not download, copy, or package the engine or the model. It does not use `beatrice.lib` or beatrice-client, because
+permission for that library covers only the unmodified beatrice-client.
+
+### Turn it on
+
+1. Extract the Beatrice VST3 and the model into two folders on a local drive. You do not need to install the plugin.
+2. Open **Voice changer** and choose **AI female voice (experimental)**.
+3. In **AI voice engine**, choose **Beatrice VST3**, then pick the **Engine folder**. The card tells you if a file is missing.
+4. In **Voice library**, press **Add model…**, pick the model folder, then press **Use**.
+5. Press **Listen**, then turn on **Enable voice changer**. The engine loads once audio is running.
+6. Pick a voice from the model and adjust **Pitch** and **Formant** while you talk. Voice 1 at +10 is only a starting point.
+
+No engine yet? Choose **Connection test**. Your voice goes through the sidecar and comes back unchanged. NineVox always labels this
+**AI engine not connected**.
+
+### Voice library
+
+The **Voice library** card is on the **Voice changer** page. Each entry is a model folder on your PC.
+
+| To | Do this |
 |---|---|
-| Thêm | **Thêm model…** rồi chọn thư mục. Phải có đúng một file `.toml` và đủ file trọng số thì mới thêm được |
-| Dùng | **Dùng**. Đổi được khi đang nói: người nghe nhận tiếng dự phòng trong lúc model mới nạp, trên máy thử là dưới một giây |
-| Đổi tên, ghi nguồn | Nút bút chì. Chưa ghi nguồn thì thẻ hiện **chưa rõ — chỉ dùng cá nhân** |
-| Yêu thích | Nút ngôi sao, đưa model lên đầu danh sách |
-| Bỏ | Nút thùng rác. **File trên đĩa còn nguyên**, và Ctrl+Z lấy lại được mục đó |
+| Add a model | Press **Add model…** and pick its folder. It needs exactly one `.toml` file and all of its weight files |
+| Switch models | Press **Use**, even while you talk. Listeners get the fallback while the new model loads, under a second on the test PC |
+| Rename it or note its source | Press the pencil. Until you add a note, the card says **unknown — personal use only** |
+| Keep it at the top | Press the star |
+| Remove it | Press the trash can. **The files stay on disk**, and Ctrl+Z brings the entry back |
 
-- **Mỗi model nhớ riêng** giọng, cao độ, formant và phần nâng cao. Chuyển đi rồi quay lại thì các thanh về đúng chỗ cũ.
-- Cùng một thư mục chỉ có một mục. Hai bản giống nhau ở hai chỗ vẫn thêm được, và app nhắc rằng chúng trùng tên và dung lượng.
-- Mỗi mục có số giọng, dung lượng và trạng thái **dùng được**, **mất thư mục** hoặc **lỗi file**. Cuối thẻ có dung lượng của sidecar, engine và tổng
-  các model.
+- **Each model keeps its own** voice, pitch, formant, and advanced settings. They come back when you switch to it again.
+- A folder can be in the library only once. Two copies in different places are allowed, and NineVox points out that their name and size match.
+- Each entry shows its number of voices, its size, and whether it is **ready to use**. The bottom of the card shows the size of the sidecar, the engine,
+  and all models together.
 
-**Khi thư mục đổi chỗ**, chẳng hạn ổ `E:` thành `D:`, NineVox tìm cùng đường dẫn đó trên các ổ cố định khác, và quanh thư mục NineVox.
-Có đúng một nơi khớp thì app tự cập nhật rồi báo đường dẫn mới. Có nhiều nơi, hoặc chưa đủ chắc, thì app chỉ gợi ý để bạn chọn. App không quét
-cả ổ đĩa, không tìm ở ổ mạng hay USB, và việc tìm không làm chậm tiếng.
+**If a folder moves**, for example because drive `E:` became `D:`, NineVox looks for the same path on your other fixed drives and near the
+NineVox folder. If exactly one place matches, it updates the path and tells you the new one. If several match, or it is not sure, it only
+suggests them and you choose. It never scans a whole drive, and it does not look on network or USB drives.
 
-### Khi AI chậm, hỏng hoặc bị tắt
+### If the AI is slow, crashes, or is missing
 
-- Người nghe nhận **giọng của bạn đã xử lý** (khử noise, EQ), hoặc **giọng DSP** nếu bạn chọn ở mục **Khi AI chưa chạy được, gửi**. Đang dùng
-  giọng DSP mà chuyển sang AI thì giọng DSP đó tự thành tiếng dự phòng.
-- Đo thật: kết thúc sidecar giữa lúc chạy, hoặc làm hỏng đường dẫn engine, thì về tiếng dự phòng trong dưới 0,2 giây. Lúc kết thúc sidecar, đầu ra không
-  có khoảng câm nào.
-- NineVox mở lại sidecar sau 0,5, 1 rồi 2 giây. Hỏng quá ba lần trong một phút thì thôi, tới khi bạn bấm **Thử lại** hoặc tắt rồi bật.
-- Mic trên bàn, header, tray và Tổng quan nói rõ người nghe đang nhận gì; chữ trên header chuyển màu cam khi AI không chạy. Discord/OBS không bị ngắt.
-- **Stop** hoặc tắt giọng AI thì sidecar đóng. NineVox thoát, kể cả bị kết thúc đột ngột, thì sidecar cũng thoát.
+- Listeners get **your processed voice**, or a **DSP voice** if you choose one under **While the AI cannot run, send**. If you switch from
+  a DSP voice to AI while it is on, that DSP voice becomes the fallback.
+- In real tests, ending the sidecar while it ran, or breaking the engine path, switched to the fallback in under 0.2 seconds. Ending the
+  sidecar left no gap in the output.
+- NineVox restarts the sidecar after 0.5, 1, and 2 seconds. After more than three failures in a minute it stops trying until you press
+  **Try again** or turn the voice off and on.
+- The microphone on the desk, the header, the tray, and **Overview** say what listeners are getting. The header text turns orange when the AI is not running.
+- **Stop**, or turning the AI voice off, closes the sidecar. It also closes if NineVox exits or crashes.
 
-### Độ trễ và tải
+### Latency and load
 
-| Phần | Trễ |
+| Part | Delay |
 |---|---|
-| Chờ sidecar: hai khung 10 ms | 20 ms |
-| Beatrice 2.0.0-rc.3 | 38,2 ms, do engine tự báo |
+| Waiting for the sidecar, two 10 ms frames | 20 ms |
+| Beatrice 2.0.0-rc.3 | 38.2 ms, reported by the engine |
 
-Đo thật ngày 31/12/2026 với model JVS, bật tắt xen kẽ trong cùng một phiên: 79,2–79,5 ms khi tắt, 136,9–137,7 ms khi bật, tức thêm khoảng **58 ms**.
-Phiên không có giọng AI là 81,6–81,9 ms, nên khi tắt không còn độ trễ nào của AI sót lại.
+Measured on December 31, 2026 with the JVS model, switching the AI off and on within one session: 79.2 to 79.5 ms off and 136.9 to 137.7 ms on, so
+it adds about **58 ms**. With the AI voice off, nothing is added. A and B stay in step either way.
 
-Chạy liền 11 phút với micro và tai nghe thật, Mute bật: 69.757 khung, không khung nào trễ hẹn hay hụt tiếng, đầu ra và tai nghe không ngắt lần nào.
-Mỗi khung 10 ms engine cần 0,56 ms (p99 0,79 ms, lâu nhất 1,56 ms); sidecar dùng khoảng 6 % **một** nhân CPU và 165 MB RAM.
+An 11-minute run with a real microphone and headphones, muted, sent 69,757 frames. None were late or lost, and neither the output nor the
+headphones dropped out. The engine needs 0.56 ms for each 10 ms frame (p99 0.79 ms, longest 1.56 ms). The sidecar uses about 6% of **one** CPU core
+and 165 MB of RAM.
 
-Lúc bật và tắt, độ trễ trượt dần trong hơn một giây nên cao độ có thể uốn nhẹ. Máy khác sẽ cho số khác; thẻ **Độ trễ và tải của AI** hiện số của máy bạn.
+Your PC will give different numbers. The **AI latency and load** card shows yours.
 
 ### Discord
 
-Vào **Cài đặt > Giọng nói & Video**, đặt **Input Profile** là **Studio**. Đừng dùng **Voice Isolation**: nó có thể cắt chữ hoặc làm méo giọng đã đổi.
+Open **User Settings > Voice & Video** and set **Input Profile** to **Studio**. Avoid **Voice Isolation**: it can cut words or distort the
+changed voice.
 
-### Điều nên biết
+### Good to know
 
-- Mở app thì giọng AI luôn tắt, trừ khi profile đang dùng đã lưu nó bật **và** engine, model còn đủ file. Thiếu file thì app để tắt và nói lý do.
-- Profile nhớ model nào trong thư viện, giọng, cao độ, formant và tiếng dự phòng. Thư mục engine, thư viện và ghi chú nguồn chỉ nằm trong cấu hình máy
-  này; file profile xuất ra không có chúng.
-- Giọng AI và giọng DSP không bao giờ chạy cùng lúc trên một tiếng.
-- Plugin là chương trình của bên thứ ba. Nó chạy trong tiến trình riêng nên hỏng thì không kéo NineVox theo, nhưng vẫn có quyền của tài khoản
-  Windows của bạn. Chỉ dùng file tải từ trang chính thức.
+- The AI voice is off when NineVox opens, unless the current profile was saved with it on **and** the engine and model files are
+  still complete.
+- Profiles remember which library model to use, plus the voice, pitch, formant, and fallback. The engine folder, the library, and your source
+  notes stay in this PC's configuration and are never exported.
+- The AI voice and the DSP voices never run on the same sound.
+- A plugin is third-party software. It runs in its own process, so a crash does not take NineVox down, but it still has the rights of
+  your Windows account. Use only files from the official site.
 
-## Các trang
+### Upgrading from 0.6.0
 
-Bốn trang đầu mở từ [bàn phòng thu](#bàn-phòng-thu), ba trang sau mở từ hàng trên cùng, **Chẩn đoán** mở từ góc dưới bên phải.
+There is nothing to do. The settings file, profiles, and voice library keep their format, so you can also go back to 0.6.0 without losing
+anything except a **Green** or **Blue** color, which 0.6.0 does not know. Seven things are different:
 
-| Trang | Có gì |
+- **Start/Stop** moved from the top right to [the bottom of the desk's monitor](#start-and-stop). On other pages it is at the right end of the
+  **Back to desk** row. **Profile** moved to the bottom left, and **Diagnostics** to the bottom right.
+- NineVox [asks GitHub for a new version](#updates) when it opens, at most once every 24 hours. Earlier versions never went online.
+- Clicking the body of the microphone no longer opens a page. Click the **Voice changer** card below it.
+- The faders now show the level of each band over ±18 dB, like the EQ page. In 0.6.0 they showed the overall EQ curve over ±12 dB. That curve is
+  now the faint line behind the faders.
+- The **Use responsibly** note is now at the top of the Voice changer page.
+- The PEQ band table is now ten columns, each with a vertical Gain fader. The values, limits, and graph are the same.
+- The **System** color is gone. If you used it, the color becomes **NineVox**. Everything else stays, including the System theme and language.
+
+### Upgrading from 0.5.1
+
+There is nothing to do. The settings file keeps its format, so you can also go back to 0.5.1 without losing anything.
+
+### Upgrading from 0.5.0
+
+There is nothing to do. The model you were using becomes the first entry in the voice library and keeps its voice, pitch, and formant.
+
+You can go back to 0.5.0: it keeps using the selected model, but drops the library list the next time it saves. To keep the list, copy
+`data\config.json` somewhere else first.
+
+### Upgrading from 0.4.1
+
+There is nothing to convert. Old settings, snapshots, and profiles open with the AI voice off. You can go back to 0.4.1: it ignores the
+AI settings, sends your own voice, and removes them the next time it saves.
+
+### Upgrading from 0.4.0
+
+There is nothing to convert, and your **Listening volume** stays where it is. If you go back to 0.4.0, it lowers any
+**Listening volume** above 0 dB to 0 dB; everything else stays the same.
+
+### Upgrading from 0.3.3
+
+There is nothing to convert. Your settings, snapshots, and profiles open with the voice changer off.
+
+You can also go back: exit NineVox and open 0.3.3. It ignores the voice changer settings and removes them from
+`data\config.json` the next time it saves. Profiles exported from 0.4.0 can be imported into 0.3.3 the same way.
+
+## Record a keyboard sound test
+
+Make clean recordings to compare keyboards, switches, or keycaps. This is for recording files, not for sending key sounds
+over Discord.
+
+1. Apply the **Keyboard Sound Test** profile. If NineVox was first set up in Vietnamese, it is called **Soundtest bàn phím**.
+   The sound test card appears at the top right of **Overview**.
+2. Press **Start**. Press **Mute** if Discord or OBS should not hear the keys; the file still gets the sound.
+3. Choose **10**, **30**, or **60 s** and, if you like, type a label such as `Q1 HMX Violet`.
+4. Press **Record sound test** and let go of the mouse. NineVox counts down 3 seconds, then records. **Cancel** during the
+   countdown leaves no file.
+5. Stay quiet for a few seconds to capture the room, then type. The NineVox window ignores typing while it records.
+6. Recording ends when time is up or when you press **Stop and save**. The result shows the file name, format, peak, and RMS,
+   measured from the samples in the file.
+
+Aim for a peak of -12 to -6 dBFS on your loudest key. Do a test take, set **Input gain** from the peak in the result, then
+record again. Keep the gain and the microphone position the same for every file you compare.
+
+- **Format:** WAV, 48 kHz, 24-bit PCM, saved as `recordings\ninevox-YYYYMMDD-HHMMSS-keyboard.wav` plus your label. Existing
+  files are never overwritten.
+- **Unprocessed:** with this profile the sound only passes through Input gain and a -1 dBFS safety limiter. NineVox does not
+  normalize, dither, trim, or reduce noise. Output gain, Mute, and listening do not affect the file.
+- **Windows effects are skipped.** Windows 11 can reduce microphone noise before any app gets the sound, which eats into key
+  sounds. For an unprocessed recording NineVox opens a separate raw microphone stream and closes it afterwards. The level
+  meter still shows the normal stream, so it can read lower than the file. If your microphone does not support raw streams,
+  NineVox records the normal one and says so in the result.
+- **Channels:** the file follows your microphone. One channel, or two identical ones, gives a mono file; two different
+  channels give stereo. The result always says which. Stereo has only been checked with generated signals so far, not with a
+  real stereo microphone.
+- If you turn noise reduction, the gate, EQ, the compressor, or rumble reduction back on, the card warns you that the file is
+  no longer unprocessed.
+- If audio stops, the microphone is unplugged, or the disk fills up, the file keeps what was recorded and the result says
+  **Interrupted**.
+- If you stop early with the mouse, the click can end up at the end of the file.
+- The next-profile hotkey also stops at this profile, where Discord hears you without noise reduction. Delete the profile if
+  you do not need it; NineVox does not add it again.
+
+### Upgrading from 0.3.2
+
+The first time you open 0.3.3, NineVox adds the sound test profile to the end of your list, once. It adds nothing if you
+already have a profile with that name or the same settings. Everything else stays as it was.
+
+The old file is kept as `data\config.v5.json`. To go back to 0.3.2, exit NineVox and copy that file over `data\config.json`
+before you open the old version. Profiles exported from 0.3.3 can be imported into 0.3.2.
+
+## Pick an EQ preset
+
+On the **EQ** page, choose a preset, then fine-tune it with the simple sliders. To change single bands, [drag the faders on the desk](#adjust-things-on-the-desk),
+or choose **Advanced (PEQ)** and drag a point on the graph or the Gain fader in that band's column. Press **Listen** and switch between
+presets while you talk to find the one that suits your voice.
+
+- In 0.3.2 the presets and the Warmth, Clarity, Presence, and Air sliders are stronger, so the difference is easier to hear.
+- The dB value at the end of each slider shows how much it boosts or cuts its main range. Warmth, Clarity, Presence, and Air
+  reach ±8 dB; **Reduce rumble** reaches -12 dB and **Reduce hiss** -8 dB.
+- NineVox does not even out the volume between presets. In a 10-second voice recording, Gaming came out about 3 dB quieter
+  than Natural and Warm about 1 dB louder. Adjust **Output gain** if you need to.
+
+### Upgrading from 0.3.1
+
+Your settings are converted once, the first time you open 0.3.2:
+
+- **Unchanged presets** switch to the new, stronger version, in your current settings and in every profile.
+- **Sliders you moved yourself** keep almost the same sound. Their numbers get smaller because the new scale is stronger.
+- **Your manual PEQ (Custom)** stays exactly as it was, and so do your devices, hotkeys, and all other settings.
+- Old snapshots and exported profiles still open and follow the same rules.
+- If you had moved the sliders to exactly the selected preset's own values, NineVox cannot tell the difference and treats them
+  as the preset.
+
+The old file is kept as `data\config.v4.json`. To go back to 0.3.1, exit NineVox and copy that file over `data\config.json`
+before you open the old version. Profiles exported from 0.3.2 cannot be imported into 0.3.1.
+
+## Good to know
+
+- **A · Original** and **B · Processed** next to Mute let you compare your voice before and after processing.
+- **Color** has three choices: **NineVox** (pink), **Green**, and **Blue**. Each one changes the whole window, including the desk, the glass
+  effect, and the logo, in both Light and Dark. Older colors (System, Ahri, and the orange NineVox) become **NineVox**.
+- To set a global hotkey, open **Settings**, press **Set keys**, hold Ctrl, Alt, or Shift on either side, press one or
+  two main keys, then release everything to save. Esc cancels and keeps the old hotkey. Letters and numbers need Ctrl or
+  Alt.
+- Profile names, device names, file paths, and the original Windows error text in square brackets are never translated.
+- The log file, `logs\ninevox.log`, is always in Vietnamese. **Copy report** on the **Diagnostics** page follows the
+  language you chose.
+- Noise reduction keeps every voice it hears, so it cannot remove other people or TV speech. Keyboard clicks are only
+  partly reduced.
+- Windows may already reduce noise on your microphone before NineVox gets it. To turn that off, open Windows **Settings >
+  System > Sound**, select your microphone, and set **Audio enhancements** to **Off**.
+
+## Updates
+
+When it opens, NineVox asks GitHub whether there is a new version, **at most once every 24 hours**, even if the last attempt had no connection.
+This runs in the background and does not slow down the window or the audio. To ask right away, press **Check for update** at the end of
+**Settings**, next to About.
+
+| Answer | Where you see it |
 |---|---|
-| **Tổng quan** | Sơ đồ đường tiếng, meter vào/ra, VAD, mức giảm của gate/compressor/limiter, gain, nghe thử trực tiếp, ghi thử, soundtest bàn phím, cảnh báo kèm nút tới chỗ sửa |
-| **Đổi giọng** | Bật/tắt đổi giọng, giọng trầm, giọng nữ nhanh (DSP), giọng nữ AI thử nghiệm và thư viện giọng của nó, độ trễ |
-| **EQ** | Lớp Đơn giản và Nâng cao (PEQ 10 band), compressor, limiter |
-| **Giảm tiếng ồn** | RNNoise, giảm ù, gate |
-| **Thiết bị** | Micro, đầu ra, tai nghe nghe thử, độ trễ, buffer, kiểm tra thiết lập từng bước, thông số WASAPI |
-| **Profile** | Tạo, đổi tên, nhân bản, xóa, áp dụng, xuất/nhập file |
-| **Cài đặt** | Ngôn ngữ, giao diện, đóng cửa sổ, khởi động cùng Windows, phím tắt, khôi phục bản chụp, [kiểm tra cập nhật](#cập-nhật), giới thiệu và giấy phép |
-| **Chẩn đoán** | Toàn bộ số liệu đường tiếng, nút chép báo cáo dạng text |
-
-Trong PEQ: kéo điểm trên biểu đồ hoặc cần Gain ở cột của band, hoặc bấm vào ô số để gõ. Mỗi band là một cột như trên mixer: số band và công tắc,
-cần Gain, rồi loại, tần số, gain, Q và nút đưa band về mặc định. Bấm đúp cần Gain để về 0 dB; bấm vào cần rồi dùng phím mũi tên để đổi 0,1 dB.
-Cửa sổ hẹp thì mười cột xếp thành hai dãy. Ô số cạnh mọi thanh trượt cũng gõ được.
-
-NineVox không thể biết Discord/OBS đang chọn mic nào, nên bước đó luôn ghi "Bạn tự kiểm tra".
-
-## Profile
-
-- Profile **có lưu**: Input/Output gain, mọi thông số DSP gồm cả đổi giọng, mức độ trễ và buffer.
-- Profile dùng giọng AI nhớ thêm model đang chọn. Model đó đã bị bỏ khỏi thư viện thì app giữ model hiện tại và báo cho bạn.
-- Profile **không lưu**: thiết bị, tai nghe và âm lượng nghe thử, thư mục engine và thư viện giọng, Mute và A/B. Nhờ vậy đổi profile giữa cuộc gọi không bao giờ đổi micro
-  hay tự mở mic, và file xuất ra không chứa thông tin máy của bạn.
-- Chỉnh thông số sau khi áp dụng thì tên profile có dấu `*`. Thay đổi vẫn tự lưu khi đóng app, nhưng
-  profile giữ nguyên cho tới khi bấm **Lưu vào profile**. **Về bản đã lưu** để bỏ thay đổi.
-- Đổi profile khi đang chạy: DSP đổi ngay. Nếu độ trễ khác, app báo cần khởi động lại đường tiếng.
-- **Game**, **Họp**, **Stream** là điểm khởi đầu, lấy gain và limiter hiện có của bạn. App không tự chuyển
-  theo ứng dụng đang mở.
-- **Soundtest bàn phím** cũng là điểm khởi đầu: khử noise, gate, giảm ù, EQ và compressor tắt, limiter -1 dBFS, Output gain 0 dB,
-  độ trễ An toàn, buffer Tự động. Input gain lấy theo cấu hình của bạn lúc profile được tạo.
-- Phím tắt **profile kế tiếp** đi lần lượt qua mọi profile, gồm cả profile soundtest. Ở profile đó Discord nghe tiếng chưa khử
-  noise. Không cần thì xóa profile này; app không tự thêm lại.
-
-## Tray và phím tắt
-
-- Icon tray đổi theo trạng thái: đang chạy, đã dừng, mute, tiếng gốc (A), lỗi. Bấm trái để mở cửa sổ,
-  bấm phải để có menu Start/Stop, Mute, A/B, nghe thử, đổi giọng, profile và Thoát.
-- Lần đầu bấm nút X, app hỏi thu xuống tray hay thoát hẳn. Đổi lại trong **Cài đặt**.
-- Mỗi lần chỉ chạy một NineVox. Mở lần hai sẽ đưa cửa sổ đang có lên trước.
-- Phím tắt toàn cục: Mute, A/B, mở/ẩn cửa sổ, profile kế tiếp. Mặc định chưa đặt phím nào. Phím bị ứng dụng
-  khác chiếm thì lỗi hiện ngay dưới dòng đó.
-- Đặt phím: bấm **Đặt phím**, giữ Ctrl/Alt/Shift bên trái hoặc phải, nhấn một hoặc hai phím chính, rồi **thả hết** để
-  lưu. Nút hiện các phím đã nhận, ví dụ `Ctrl+U+…` rồi `Ctrl+U+I`. Tổ hợp bị từ chối thì app báo lý do và chờ tiếp;
-  Esc để hủy và giữ phím cũ. Rời cửa sổ cũng hủy.
-- Chữ, số và phím điều hướng cần Ctrl hoặc Alt; F1–F24 (trừ F12) và Pause dùng một mình được. Không phân biệt bên
-  trái hay bên phải.
-- Âm báo khi đổi trạng thái mặc định tắt. App không phát âm báo nếu loa mặc định của Windows là cáp ảo.
-- Khởi động cùng Windows mặc định tắt. App mở lên nhưng không tự bấm Start.
-
-### Phím tắt hai phím chính
-
-Để đặt `Ctrl+U+I`: giữ Ctrl, nhấn U, giữ nguyên U rồi nhấn I, sau đó thả tất cả. Khi dùng, nhấn U trước hay I trước
-đều được. Giữ lâu chỉ chạy một lần; muốn chạy lại thì thả ít nhất một trong hai phím rồi nhấn lại.
-
-- Tối đa hai phím chính, và cả hai đều phải theo luật của phím tắt một phím. `Ctrl+U+C` bị từ chối vì sẽ làm mất Ctrl+C.
-- Tổ hợp hai phím có Alt phải kèm Ctrl, như `Ctrl+Alt+1+2`. `Alt+1+2` bị từ chối vì khi thả Alt, thanh menu của ứng dụng
-  đang dùng sẽ mở ra và nhận nhầm phím bạn gõ tiếp.
-- **Khi phím tắt đang bật, NineVox giữ lại cả Ctrl+U và Ctrl+I**, kể cả khi bạn chỉ nhấn một trong hai: ứng dụng khác
-  không nhận được. Nếu không giữ, mỗi lần bấm Ctrl+U+I trong trình duyệt sẽ mở trang xem mã nguồn. Chỉ đúng nhóm
-  Ctrl/Alt/Shift đã đặt mới bị giữ: gõ U, I, hay Ctrl+Shift+U vẫn bình thường. Hãy chọn hai phím mà bạn không dùng
-  riêng với Ctrl hay Alt đó.
-- Vì vậy `Ctrl+U` hoặc `Ctrl+I` không thể đặt cho chức năng khác khi đã có `Ctrl+U+I`. Hai tổ hợp chung một phím, như
-  `Ctrl+U+I` và `Ctrl+U+O`, thì được.
-- Phím tắt một phím vẫn do Windows xử lý như trước. Chỉ khi có tổ hợp hai phím **đang bật**, app mới cài bộ theo dõi
-  bàn phím của Windows; tắt hoặc xóa tổ hợp cuối cùng là gỡ ngay. Bộ theo dõi chỉ so phím với các tổ hợp đã đặt, không
-  lưu, không ghi log và không gửi phím nào đi.
-- Có những lúc tổ hợp hai phím không chạy: xem [Giới hạn đã biết](#giới-hạn-đã-biết).
-
-## Giao diện
-
-Vào **Cài đặt > Giao diện**. Bốn lựa chọn độc lập với nhau, có hiệu lực ngay và tự lưu:
-
-- **Ngôn ngữ**: Theo hệ thống, Tiếng Việt, English.
-- **Theme**: Theo Windows, Sáng, Tối.
-- **Màu**: NineVox, Xanh lá, Xanh dương. Mỗi tông đổi cả nền, thẻ, viền, chữ, biểu đồ, kính và logo, ở cả Sáng và Tối.
-- **Kính mờ**: Tự động, Bật, Tắt.
-
-Kính mờ cần Windows 11 22H2 trở
-lên; ở chế độ Tự động, nó theo mục Transparency effects của Windows. Không dùng được kính thì app tự vẽ nền
-đặc. App cũng tắt chuyển động khi Windows tắt Animation effects.
-
-### Ngôn ngữ
-
-- **Theo hệ thống**: Windows hiển thị tiếng Việt thì dùng tiếng Việt; ngôn ngữ khác, hoặc không đọc được, thì dùng
-  tiếng Anh. NineVox đọc ngôn ngữ Windows một lần khi mở, nên đổi ngôn ngữ Windows thì cần mở lại app.
-- Cả giao diện, tray, hộp thoại, thông báo lỗi và **Chép báo cáo** đều đổi theo.
-- Không dịch: tên thiết bị, tên profile đã có, đường dẫn, và câu lỗi nguyên văn của Windows (trong ngoặc vuông).
-- Cài mới thì bốn profile khởi đầu mang tên theo ngôn ngữ lúc đó (Họp hoặc Meeting). Đổi ngôn ngữ sau này không đổi
-  tên chúng.
-- `logs\ninevox.log` luôn bằng tiếng Việt.
-
-### Bảng màu
-
-**NineVox**
-
-| Vai trò | Tối | Sáng |
-|---|---|---|
-| Header | mận đen `#120A10` | hồng phấn `#FADFE7` |
-| Nền nội dung | `#1A1017` | trắng hồng `#FFF3F6` |
-| Thẻ | `#2A1C26` | trắng ngọc `#FFFCFB` |
-| Chữ chính / chữ phụ | `#FFF4F1` / `#CDB0BC` | `#2A0E1A` / `#663D4D` |
-| Màu nhấn: nút chính, mục đang chọn, thanh trượt, đường EQ | lửa hồng `#FF5A78`, chữ mận đen | hồng đậm `#D81B60`, chữ trắng |
-| Vạch trang đang mở, viền focus, viền profile đang dùng | crimson `#E4002B` | `#D4002A` |
-| Phổ âm thanh sau đường EQ | cam lửa `#FFB052` | `#C2500A` |
-| Tốt / cảnh báo / lỗi | `#5AD6A0` / `#FFD166` / `#FF6F1F` | `#0F6B45` / `#6E5600` / `#A43C00` |
-
-**Xanh lá**
-
-| Vai trò | Tối | Sáng |
-|---|---|---|
-| Header / nền nội dung / thẻ | `#08100C` / `#0D1812` / `#192A21` | `#D7EFE0` / `#F0FAF3` / `#FCFFFC` |
-| Chữ chính / chữ phụ | `#F0FCF4` / `#ACCCB9` | `#0A2416` / `#305440` |
-| Màu nhấn / vạch và viền đang dùng | `#40D678` / `#00B85C` | `#0E7A40` / `#008A42` |
-| Phổ âm thanh | vàng chanh `#CCE85C` | `#627400` |
-| Tốt / cảnh báo / lỗi | ngọc lam `#6EE8DE` / `#FFD166` / `#FF7A62` | `#005460` / `#764E00` / `#B02818` |
-
-**Xanh dương**
-
-| Vai trò | Tối | Sáng |
-|---|---|---|
-| Header / nền nội dung / thẻ | `#080D17` / `#0D1421` / `#182338` | `#D8E6FC` / `#F1F6FF` / `#FCFDFF` |
-| Chữ chính / chữ phụ | `#F0F6FF` / `#AEC0DD` | `#0C1832` / `#364A70` |
-| Màu nhấn / vạch và viền đang dùng | `#5CA8FF` / `#307CFF` | `#1860D4` / `#005CE0` |
-| Phổ âm thanh | lam ngọc `#5CE2E8` | `#007A8E` |
-| Tốt / cảnh báo / lỗi | `#5AD6A0` / `#FFD166` / `#FF7A6A` | `#0F6B45` / `#745200` / `#B2261E` |
-
-- Mặt bàn và các món trên bàn không có màu riêng: chúng pha từ nền, viền, thẻ và nút của bảng màu đang dùng, nên tông nào cũng
-  đồng bộ.
-- Logo chín thanh chuyển màu từ giữa ra ngoài: NineVox cam, hồng, crimson; Xanh lá vàng chanh, lá, ngọc; Xanh dương lam ngọc, lam, chàm. Khi mute hoặc lỗi, logo thành xám kèm vạch chéo
-  hoặc chấm; khi gửi tiếng gốc (A), logo có một màu trung tính.
-- Icon cửa sổ và taskbar cũng đổi theo. Icon tray chỉ mang màu của tông khi đang chạy; các trạng thái khác giữ màu xám
-  như trước để dễ phân biệt.
-- Màu trạng thái luôn tách khỏi màu nhấn: ở NineVox, lỗi ngả cam để không lẫn với hồng và crimson; ở Xanh lá, trạng thái tốt là ngọc lam.
-- `--opaque` hoặc Kính mờ Tắt vẫn hiện đủ bảng màu của tông, chỉ khác là nền đặc.
-
-### Cách vẽ cửa sổ
-
-NineVox vẽ bằng wgpu trên DirectX 12 và không dùng OpenGL hay Vulkan. Khi mở, app thử lần lượt:
-
-1. Card đồ họa, cửa sổ trong suốt (bỏ qua nếu có `--opaque`).
-2. Card đồ họa, cửa sổ đặc.
-3. WARP, bộ vẽ DirectX 12 bằng CPU có sẵn trong Windows.
-
-Cả ba đều lỗi thì hiện hộp thoại Windows kèm lý do. Nếu Windows ngắt card đồ họa giữa chừng, app báo và ngừng
-vẽ cửa sổ, còn đường tiếng và tray vẫn chạy; thoát rồi mở lại để có lại cửa sổ.
-
-`logs\ninevox.log` ghi cách đang dùng ở mỗi lần mở:
-
-```text
-Đồ họa: renderer wgpu, backend Dx12, adapter NVIDIA GeForce RTX 4070 SUPER (DiscreteGpu, ...), bề mặt có alpha: true, --opaque: false
-Nền cửa sổ: kính mờ (chọn Auto, Transparency effects của Windows: true, bề mặt có alpha: true)
-```
-
-## Chuỗi xử lý
-
-```text
-Luồng micro:   Input gain -> High-pass -> RNNoise -> Gate -> Giọng AI hoặc Đổi giọng DSP -> PEQ 10 band -> Compressor -> A/B
-                        \-> tiếng gốc, trễ 10 ms cho khớp, thêm đúng độ trễ của khâu đổi giọng đang bật -----------------^
-Luồng đầu ra:  bù lệch clock -> Output gain -> Limiter -> Mute -> chặn an toàn ±1.0
-Luồng nghe thử: (rẽ ngay sau A/B) bù lệch clock riêng -> phần tăng trên 0 dB -> Output gain -> Limiter
-                -> phần giảm dưới 0 dB -> tai nghe
-Soundtest:      luồng RAW riêng của micro -> Input gain -> Limiter -> WAV 24-bit (chỉ mở trong lúc ghi)
-```
-
-Nhánh nghe thử lấy một bản sao ngay sau A/B, nên không chạy RNNoise, EQ hay compressor lần hai và không phải chờ bộ đệm
-của đường gửi đi. Nó có luồng, bộ đệm, số đếm, Output gain và limiter riêng, cùng thông số với đường gửi đi. Nhánh này
-chậm hoặc lỗi thì chỉ mất tiếng ở tai nghe; đường chính không bao giờ chờ nó.
-
-**Âm lượng nghe** tách làm hai ở nhánh đó. Phần trên 0 dB đứng trước limiter, nên limiter sẵn có giữ được đỉnh mà không cần
-thêm khâu nào và không thêm độ trễ. Phần dưới 0 dB vẫn đứng sau limiter như trước, nên từ 0 dB trở xuống tiếng nghe giống 0.4.0
-từng mẫu.
-
-Thứ tự này khác đề xuất ban đầu ở một điểm: **Output gain đứng trước limiter**. Nếu đứng sau, Output
-gain +12 dB sẽ đẩy tiếng vượt trần mà limiter vừa giữ. Lý do của các vị trí còn lại:
-
-- **Input gain đầu tiên** để RNNoise và gate nhận mức tiếng hợp lý. Tiếng gốc (A) cũng qua Input gain.
-- **High-pass trước RNNoise** để tiếng ù trầm không chiếm chỗ khi model phân tích.
-- **Gate sau RNNoise** để ngưỡng so với tiếng đã sạch, và dùng được xác suất giọng nói (VAD).
-- **Đổi giọng sau gate** để chỉ làm việc với giọng đã sạch, và **trước EQ** để EQ và compressor chỉnh giọng mới. Khi tắt, khâu này
-  không đụng tới mẫu nào.
-- **EQ trước compressor** để compressor giữ mức của âm sắc cuối cùng.
-- **Limiter sau bù lệch clock**, vì bộ resample có thể tạo đỉnh mới. Nó xử lý cả tiếng gốc, nên A/B
-  chỉ khác nhau ở phần xử lý giọng.
-
-Module sau này (chống phím cơ, giảm vang, DeepFilterNet) sẽ cắm vào `Core::process` trong
-`src/dsp/chain.rs`. Module làm trễ thêm thì phải tăng độ trễ của đường tiếng gốc tương ứng.
-
-### Cách đổi giọng
-
-`src/dsp/psola.rs` dùng PSOLA: tìm từng chu kỳ rung của dây thanh, cắt tiếng thành các hạt dài hai chu kỳ, rồi đặt lại các hạt
-dày hơn hoặc thưa hơn để đổi cao độ. Đọc mỗi hạt nhanh hay chậm hơn thì đổi formant. Hai việc độc lập với nhau. Âm không có chu
-kỳ (s, x, kh, tiếng thở) đi qua nguyên vẹn. Viết bằng Rust, không thêm thư viện nào.
-
-Đã đo trên hai bản ghi giọng thật trước khi chọn, giọng trầm: cao độ ×0,78, formant ×0,90. Mỗi ô là khoảng của hai bản ghi:
-
-| Thuật toán | Trễ | Lệch cao độ (trung vị) | Khung sai hoặc mất cao độ | Độ trong của giọng* | Lệch formant |
-|---|---|---|---|---|---|
-| **PSOLA, đang dùng** | 15 ms | 5–6 cent | 0% | 13–17 dB | 1,8 dB |
-| Ghép hạt không theo chu kỳ | 24–26 ms | 8–12 cent | 13–23% | 10–13 dB | 8–9 dB |
-| SOLA theo chu kỳ | 14–15 ms | 6–7 cent | 0% | 13–17 dB | 8 dB |
-| Phase vocoder 1024 | 21 ms | 28–74 cent | 11–25% | 7–8 dB | 5 dB |
-| Phase vocoder 2048 | 43 ms | 3–4 cent | 0% | 12–17 dB | 4–5 dB |
-| Signalsmith Stretch, mặc định | 120 ms | 6–8 cent | 0% | 12–15 dB | 3–4 dB |
-| Signalsmith Stretch, khối 30 ms | 30 ms | 32–52 cent | 1–8% | 5–7 dB | 2–3 dB |
-
-\* Tỉ lệ họa âm trên nhiễu; tiếng vào là 14–18 dB. SOLA nhẹ và gần như không trễ hơn, nhưng formant chạy theo cao độ nên thành giọng
-sóc chuột hoặc quái vật.
-
-`src/dsp/voice.rs` lo việc bật tắt. Trộn tiếng chưa trễ với tiếng đã trễ sẽ gây tiếng lọc lược, nên khi bật: độ trễ của cả A và B
-trượt từ 0 tới 15 ms trong 0,3 giây, rồi chuyển sang PSOLA đang ở giọng gốc (trùng từng mẫu với đường trễ), rồi cao độ và
-formant mới trượt tới giọng mới. Tắt thì làm ngược lại.
-
-### Mặc định
-
-| Module | Mặc định | Lý do |
-|---|---|---|
-| Input / Output gain | 0 dB (giữ giá trị đã lưu) | Không tự đổi mức của người dùng |
-| Giảm ù (high-pass) | 70 Hz | Dưới cao độ của hầu hết giọng nói, không làm mỏng tiếng |
-| Khử noise | 75% (Nhẹ 50, Cân bằng 75, Mạnh 100) | Còn chút tiếng nền nhưng giữ phụ âm và dấu |
-| Gate | -50 dB, giảm tối đa 10 dB, attack 3, hold 200, release 250 ms, VAD hỗ trợ | Hạ nền giữa câu, không cắt hẳn |
-| Đổi giọng | Tắt | Không bao giờ đổi giọng khi bạn chưa chọn |
-| EQ | Tự nhiên (phẳng) | Chỉ đổi âm sắc khi người dùng muốn |
-| Compressor | -22 dB, 2.2:1, attack 10, release 180 ms, knee 10 dB, makeup 2 dB | Đều giọng nhẹ; makeup chỉ bù phần bị nén |
-| Limiter | trần -1 dBFS, release 80 ms | Output gain lớn không làm vỡ tiếng |
-
-Mức khử noise trộn tiếng đã khử với tiếng gốc căn đúng độ trễ. Ở 75%, noise mà model nhận ra còn lại
-khoảng một phần tư biên độ (giảm 12 dB); giọng gần như giữ nguyên.
-
-### EQ
-
-Lớp **Đơn giản** (6 preset và 6 thanh) và **Nâng cao** (PEQ 10 band) là hai cách nhìn của cùng một bộ
-lọc. Kéo hoặc nhập số trong PEQ, hay kéo cần gạt trên bàn, thì preset chuyển thành **Custom**; chọn preset khác không xóa bộ Custom.
-**Chép JSON** và **Nhập JSON** dùng để chia sẻ hoặc cất giữ cấu hình band.
-
-Cuối mỗi thanh đơn giản có số dB cho biết nó đang tăng hay giảm bao nhiêu ở vùng chính. Gain tỉ lệ thuận với vị trí thanh:
-
-| Thanh | Vùng chính | 25 | 50 | 100 | 100 ở bản 0.3.1 |
-|---|---|---|---|---|---|
-| Độ ấm | 200 Hz | ±2 dB | ±4 dB | ±8 dB | ±6 dB |
-| Độ rõ | 2,5 kHz; 350 Hz đi ngược chiều bằng một nửa | ±2 dB | ±4 dB | ±8 dB | ±4,5 dB |
-| Độ hiện diện | 4,5 kHz | ±2 dB | ±4 dB | ±8 dB | ±5 dB |
-| Độ thoáng | từ 10 kHz trở lên | ±2 dB | ±4 dB | ±8 dB | ±6 dB |
-| Giảm ù | dưới 100 Hz | -3 dB | -6 dB | -12 dB | -12 dB |
-| Giảm xì | 7,2 kHz | -2 dB | -4 dB | -8 dB | -8 dB |
-
-Gain từng band của các preset, dB:
-
-| Preset | 100 Hz | 200 Hz | 350 Hz | 2,5 kHz | 4,5 kHz | 7,2 kHz | 10 kHz |
-|---|---|---|---|---|---|---|---|
-| Tự nhiên | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Rõ lời | -5,0 | -2,0 | -2,0 | +4,0 | +2,5 | 0 | +1,0 |
-| Ấm | 0 | +4,5 | -0,5 | +1,0 | -1,5 | 0 | 0 |
-| Sáng | 0 | -1,5 | -1,2 | +2,5 | +4,0 | -2,5 | +5,0 |
-| Podcast | -5,0 | +3,0 | -1,8 | +3,5 | +3,0 | -3,0 | +2,0 |
-| Gaming | -8,0 | -4,0 | -2,5 | +5,0 | +5,0 | -2,0 | 0 |
-
-- Band 100 Hz và 10 kHz là shelf: đúng 100 Hz và 10 kHz chỉ đổi khoảng một nửa số trên, đi xa hơn mới đủ.
-- Các band chồng lên nhau, nên đường trên đồ thị có thể cao hơn từng band: Gaming cao nhất, khoảng +7,5 dB quanh 3,5 kHz.
-- NineVox không tự bù âm lượng theo preset. Đo trên một bản ghi giọng nói 10 giây, so với Tự nhiên: Ấm to hơn khoảng 1 dB,
-  Rõ lời nhỏ hơn 2 dB, Gaming nhỏ hơn 3 dB. Cần thì chỉnh **Output gain**.
-
-### Cách nối giọng AI
-
-```text
-ninevox.exe                                          ninevox-beatrice.exe
-luồng micro: src/dsp/ai.rs    <-- bộ nhớ chung -->   luồng tiếng: engine hoặc kênh thử
-luồng ninevox-ai: host.rs     <-- stdin/stdout -->   luồng điều khiển: nạp engine, báo lỗi
-```
-
-- **Tiếng** đi qua hai vòng đệm 16 khung trong bộ nhớ chung. Khung nào cũng có số thứ tự. Ở khung `k`, NineVox gửi khung `k` và chỉ hỏi đúng khung
-  `k - 2`. Khung chưa xong thì coi như mất, không chờ và không phát lại sau, nên độ trễ không bao giờ dồn thêm. Sidecar tụt lại thì bỏ khung cũ để
-  làm khung mới nhất.
-- **Luồng micro** không cấp phát bộ nhớ, không chờ, không ghi log và không mở tiến trình. Nó tự quyết định phát tiếng nào ở từng khung.
-- **Điều khiển** dùng stdin/stdout thay cho named pipe: kênh không có tên nên chương trình khác không mở được, và khi NineVox biến mất thì pipe đóng, sidecar
-  tự thoát. NineVox chỉ gửi một lệnh nạp ngắn; cao độ, formant và giọng đi qua bộ nhớ chung nên kéo thanh không bao giờ phải chờ.
-- **Job object** của Windows kết thúc sidecar khi NineVox kết thúc vì bất cứ lý do gì, và không cho sidecar mở tiến trình khác.
-- **Engine** được nạp qua giao diện VST3 công khai, không giao diện đồ họa. NineVox kiểm tra tên và nhà phát hành của plugin trước khi dùng, chạy thử 1,2 giây tiếng
-  để loại engine không ra tiếng hoặc quá chậm, rồi mới cho người nghe nghe.
-- **Sidecar** không mở micro, loa hay CABLE.
-
-## Độ trễ
-
-DSP cộng thêm **11,0 ms**, hoặc **26,0 ms** khi đổi giọng:
-
-| Phần | Trễ |
-|---|---|
-| Ghép khung 480 mẫu | 0 ms khi micro giao gói 10 ms; tối đa dưới 10 ms với gói lẻ |
-| RNNoise | 10 ms |
-| Limiter nhìn trước | 1 ms |
-| High-pass, gate, EQ, compressor | 0 ms |
-| Đổi giọng (DSP) | 15 ms khi bật, 0 ms khi tắt |
-| Giọng nữ AI | 20 ms chờ sidecar + độ trễ của engine khi bật, 0 ms khi tắt |
-
-Trừ đổi giọng, tắt module không làm giảm số này: độ trễ giữ cố định để bật/tắt không gây giật tiếng.
-
-Đo thật ngày 30/12/2026, bật tắt đổi giọng xen kẽ trong cùng một phiên: 78,1–78,7 ms khi tắt, 92,6–94,2 ms khi bật.
-
-Chọn mức độ trễ trong trang **Thiết bị** khi đã bấm Stop:
-
-| Độ trễ | Chu kỳ ra | Buffer tự động | Dùng khi |
-|---|---|---|---|
-| An toàn | 10 ms (Windows mặc định) | 23 ms | Máy hay bị giật tiếng |
-| **Cân bằng** (mặc định) | 5 ms | 18 ms | Hằng ngày |
-| Thấp | 3 ms | 16 ms | Muốn trễ thấp nhất, máy rảnh |
-
-- Ở Cân bằng với CABLE In 16ch, tổng ước tính là khoảng 50–60 ms (WASAPI 38–49 + DSP 11). Phần Windows thay đổi theo từng lần Start.
-- Ước tính **không gồm** phần bên trong VB-CABLE (khoảng 50 ms, đo ở bản 0.0.1) và ứng dụng đích.
-- NineVox luôn dùng shared mode, không chiếm độc quyền thiết bị. Thiết bị không hỗ trợ chu kỳ ngắn thì tự
-  dùng chu kỳ mặc định và ghi lý do.
-- Tiếng bị ngắt từ 3 lần trong 60 giây thì NineVox tự lùi một mức cho phiên đang chạy và báo lại. Lựa chọn
-  đã lưu không đổi.
-- **Buffer** nên để Tự động.
-
-### Độ trễ nghe thử
-
-Đây là trễ từ micro tới tai nghe, không tính vào độ trễ gửi đi. App ghi nó cạnh nút **Nghe thử**, và ghi từng thành phần
-trong **Chẩn đoán**. Đo ngày 29/12/2026 với một micro USB và một DAC USB, cả hai khóa ở chu kỳ 10 ms:
-
-| | 0.3.0 đo thật | 0.3.1 đo thật |
-|---|---|---|
-| Cân bằng | 83 ms | 65 ms |
-| Thấp | 81 ms | 65 ms |
-
-| Thành phần ở 0.3.1 | Trễ |
-|---|---|
-| Micro giao gói | 8 ms |
-| DSP (RNNoise 10, limiter 1) | 11 ms |
-| Bộ đệm giữa micro và tai nghe | 23 ms: một chu kỳ micro, một chu kỳ tai nghe, 3 ms dự phòng |
-| Hàng đợi của tai nghe | 23 ms: 20 ms của Windows và driver, 3 ms dự phòng |
-
-- **Con số phụ thuộc micro, DAC/tai nghe và driver.** Nhiều DAC và tai nghe USB không cho chu kỳ ngắn hơn 10 ms ở shared mode. Khi
-  đó mức **Thấp** không làm nghe thử nhanh hơn **Cân bằng**; nó chỉ rút ngắn đường gửi Discord.
-- Bản 0.3.0 ghi 88 và 84 ms trên giao diện, cao hơn thật 5 và 3 ms vì công thức tính dư một chu kỳ của đầu ra chính. Bản 0.3.1
-  đã sửa công thức và khớp với số đo.
-- Số đo dừng ở lúc Windows báo mẫu được phát. Phần bên trong DAC, và phần truyền không dây của tai nghe Bluetooth, app không
-  đo được.
-- Mức **Thấp** có ít dự phòng hơn. Nếu tiếng gửi đi bị ngắt từ 3 lần trong 60 giây, app tự lùi về Cân bằng. Nếu tai nghe bị ngắt
-  từ 3 lần trong 60 giây, chỉ nhánh nghe thử tự giữ thêm khoảng 9 ms tiếng cho tới khi tắt nghe thử.
-- NineVox không dùng exclusive mode hay ASIO, để Discord và game vẫn phát tiếng qua cùng tai nghe.
-
-## Cập nhật
-
-Khi mở, NineVox hỏi GitHub xem có bản mới không, **nhiều nhất một lần mỗi 24 giờ**, kể cả khi lần trước không có mạng. Việc này chạy ở luồng nền nên không
-làm chậm cửa sổ hay tiếng. Muốn hỏi ngay thì bấm **Kiểm tra cập nhật** ở cuối trang **Cài đặt**, cạnh thẻ Giới thiệu.
-
-| Kết quả | Hiện ở đâu |
-|---|---|
-| Có bản mới | Một chấm ở góc nút **Cài đặt** trên hàng trên cùng. Trong Cài đặt có số phiên bản, nút **Mở trang phát hành** và nút **Tải về…** |
-| Đã mới nhất, chưa có bản phát hành nào, hoặc không hỏi được GitHub | Chỉ một dòng trong thẻ **Cập nhật**, không có thông báo nổi |
-
-**NineVox không tự tải và không tự cài.** Bấm **Tải về…** thì có hộp hỏi lại, ghi tên file, dung lượng và nơi tải; bấm **Tải về** ở đó mới bắt đầu. File
-nằm trong `updates\`. Nếu bản phát hành có kèm file `.sha256` thì NineVox so mã SHA-256 ngay khi tải xong, và xóa file không khớp. Không có file đó thì thẻ
-nói rõ là chưa kiểm tra được.
-
-Để cài: thoát NineVox, rồi giải nén đè lên thư mục đang dùng. File nén không chứa `data\`, `logs\` hay `recordings\` nên cấu hình của bạn được giữ nguyên.
-
-NineVox chỉ gửi tới GitHub một yêu cầu đọc thông tin bản phát hành, kèm số phiên bản đang chạy. Như mọi trang web, GitHub thấy địa chỉ IP của bạn. Cấu hình,
-tên thiết bị và tiếng không bao giờ được gửi đi.
-
-## Dữ liệu trên máy
-
-Tất cả nằm cạnh `ninevox.exe`, hoặc trong thư mục project khi chạy từ `target\`. Thứ duy nhất ra mạng là việc [hỏi và tải bản mới](#cập-nhật):
-
-| Đường dẫn | Nội dung |
-|---|---|
-| `data\config.json` | Thiết bị, tai nghe và âm lượng nghe thử, thư mục engine AI, thư viện giọng (đường dẫn và ghi chú, không có file model), thông số, profile, phím tắt và cài đặt giao diện |
-| `data\snapshots\` | 8 bản chụp cấu hình gần nhất, khôi phục trong **Cài đặt** |
-| `data\update.json` | Lần cuối hỏi GitHub về bản mới và câu trả lời. Xóa được |
-| `updates\` | Bản mới, chỉ có khi bạn bấm tải. Xóa được sau khi cài |
-| `logs\ninevox.log` | Thiết bị, lỗi, thống kê mỗi 10 giây. Không có nội dung âm thanh |
-| `recordings\*.wav` | Chỉ có khi bạn bấm ghi. Ghi thử và **Ghi A/B 10 giây**: mono, 16-bit, 48 kHz. Soundtest (`*-keyboard*.wav`): 24-bit, 48 kHz, mono hoặc stereo theo micro |
-
-Ngoại lệ duy nhất: bật **Khởi động cùng Windows** thì app ghi một dòng vào khóa `Run` của tài khoản Windows
-hiện tại (`HKCU`); tắt đi thì dòng đó được xóa. Đặt biến môi trường `NINEVOX_DATA_DIR` để dùng thư mục khác.
-
-Cấu hình tự lưu sau khi ngừng chỉnh 0,5 giây. Giá trị ngoài khoảng được đưa về khoảng hợp lệ. File hỏng được
-giữ thành `config.invalid.json`, và app mở bằng bản chụp gần nhất còn đọc được.
-
-### Nâng cấp từ 0.6.0
-
-Không phải làm gì. Cấu hình, version của nó (6), profile và thư viện giọng không đổi. Bảy điều khác khi dùng:
-
-- **Start/Stop** chuyển từ góc trên bên phải vào [phần dưới màn hình của bàn](#start-và-stop); ở các trang khác nút nằm cuối hàng **Về bàn**. **Profile** chuyển
-  xuống góc dưới bên trái, **Chẩn đoán** xuống góc dưới bên phải.
-- App [hỏi GitHub về bản mới](#cập-nhật) khi mở, nhiều nhất một lần mỗi 24 giờ. Các bản trước không bao giờ ra mạng.
-- Bấm thân mic không còn mở trang; hãy bấm thẻ **Đổi giọng** ngay dưới mic.
-- Cần gạt giờ cho thấy mức của từng band, trên khoảng ±18 dB như trang EQ. Bản 0.6.0 cho thấy đường EQ tổng trên khoảng ±12 dB; đường đó giờ là
-  đường mờ phía sau các cần.
-- Lời nhắc **Dùng có trách nhiệm** giờ nằm đầu trang Đổi giọng.
-- Bảng band của PEQ giờ là mười cột, mỗi cột có cần Gain kéo dọc. Giá trị, giới hạn và biểu đồ không đổi.
-- Màu **Theo Windows** không còn. Cấu hình và bản chụp đang để màu đó mở ra là **NineVox**; mọi cài đặt khác giữ nguyên, kể cả Theme và Ngôn ngữ
-  theo Windows.
-
-Quay về 0.6.0 cũng được: thoát app rồi mở bản cũ. Bản đó không biết màu Xanh lá và Xanh dương nên chỉ riêng mục Màu về Theo Windows, kèm một
-thông báo; các mục khác không mất gì.
-
-### Nâng cấp từ 0.5.1
-
-Không phải làm gì. Bản 0.6.0 chỉ đổi giao diện: định dạng và version của cấu hình (6), profile, thư viện giọng, thiết bị, phím tắt và màu không đổi.
-
-Quay về 0.5.1 cũng được: thoát app rồi mở bản cũ, không mất gì.
-
-### Nâng cấp từ 0.5.0
-
-Không phải làm gì. Lần đầu mở 0.5.1, model đang chọn thành mục đầu tiên của [Thư viện giọng](#thư-viện-giọng) và giữ nguyên giọng, cao độ,
-formant. Profile, bản chụp, thiết bị và version của cấu hình (6) không đổi.
-
-Quay về 0.5.0 cũng được: thoát app rồi mở bản cũ. 0.5.0 vẫn dùng model đang chọn, nhưng bỏ danh sách thư viện ở lần lưu kế tiếp. Muốn giữ danh sách
-thì chép `data\config.json` ra chỗ khác trước.
-
-### Nâng cấp từ 0.4.1
-
-Không có gì phải chuyển đổi. Cấu hình, bản chụp và profile cũ mở ra với giọng AI tắt.
-
-Quay về 0.4.1 cũng được: thoát app rồi mở bản cũ. Bản cũ bỏ qua phần giọng AI và để giọng của bạn, rồi xóa phần đó khỏi `data\config.json` ở lần lưu
-kế tiếp.
-
-### Nâng cấp từ 0.4.0
-
-Không có gì phải chuyển đổi, version của cấu hình (6) và file profile (2) không đổi. Âm lượng nghe giữ nguyên, kể cả 0 dB.
-
-Quay về 0.4.0 cũng được: thoát app rồi mở bản cũ. 0.4.0 chỉ nhận tới 0 dB nên sẽ hạ âm lượng nghe trên mức đó về 0 dB; mọi thứ
-khác giữ nguyên.
-
-### Nâng cấp từ 0.3.3
-
-Không có gì phải chuyển đổi. Cấu hình, bản chụp và profile cũ mở ra với đổi giọng **tắt**, các thông số khác giữ nguyên.
-
-Version của cấu hình (6) và của file profile (2) không đổi, nên quay về 0.3.3 cũng được: thoát app rồi mở bản cũ. 0.3.3 bỏ qua phần
-đổi giọng, và lần lưu kế tiếp của nó sẽ xóa các thông số đó khỏi `config.json`. File profile xuất từ 0.4.0 nhập được vào 0.3.3
-theo cùng cách.
-
-### Nâng cấp từ 0.3.2
-
-Lần đầu mở 0.3.3, cấu hình version 5 được chuyển sang version 6, đúng một lần:
-
-- Thêm profile soundtest vào **cuối** danh sách. Đã có profile cùng tên, hoặc cùng thông số với nó, thì không thêm gì.
-- Profile cũ, thứ tự, profile đang dùng, thông số, thiết bị và phím tắt giữ nguyên.
-- File cũ được giữ ở `data\config.v5.json`. Muốn quay về 0.3.2: thoát app, chép `config.v5.json` đè lên `config.json` rồi mới
-  mở bản cũ. Nếu mở thẳng, 0.3.2 không đọc được version 6, sẽ cất file đó thành `config.invalid.json` và dùng bản chụp cũ.
-- File profile xuất từ 0.3.3 vẫn nhập được vào 0.3.2.
-
-### Nâng cấp từ 0.3.1
-
-Lần đầu mở 0.3.2, cấu hình version 4 được chuyển sang version 5, đúng một lần. Chỉ các thanh EQ đơn giản đổi, ở cấu hình
-đang dùng và ở từng profile:
-
-| Trong cấu hình cũ | Ở bản 0.3.2 |
-|---|---|
-| Các thanh đúng bằng preset đang chọn | Nhận giá trị mới của preset đó, nghe rõ hơn trước |
-| Các thanh đã tự kéo khác preset | Số trên thanh nhỏ đi vì thang mới mạnh hơn, còn tiếng gần như giữ nguyên (lệch dưới 0,3 dB) |
-| PEQ chỉnh tay (Custom) | Giữ nguyên từng band |
-| Tự nhiên | Vẫn phẳng |
-
-- NineVox nhận ra preset bằng tên đang chọn cùng với số trên các thanh. Nếu bạn từng tự kéo về đúng y số của preset đang chọn,
-  app không phân biệt được và coi đó là preset.
-- Bản chụp cũ và file profile xuất từ bản cũ vẫn mở được, và được chuyển theo cùng quy tắc.
-- File cũ được giữ ở `data\config.v4.json`. Muốn quay về 0.3.1: thoát app, chép `config.v4.json` đè lên `config.json` rồi mới
-  mở bản cũ. Nếu mở thẳng, 0.3.1 không đọc được version 5, sẽ cất file đó thành `config.invalid.json` và dùng bản chụp cũ. File
-  profile xuất từ 0.3.2 cũng không nhập được vào 0.3.1.
-
-### Nâng cấp từ 0.3.0
-
-Cấu hình không đổi gì. Quay về 0.3.0 cũng mở được ngay.
-
-### Nâng cấp từ 0.2.5
-
-Cấu hình, bản chụp và profile cũ mở được ngay. Mục mới là tai nghe nghe thử (chưa chọn) và âm lượng nghe (-12 dB). Khi
-chưa chọn, app gợi ý thiết bị phát mặc định của Windows nếu đó là thiết bị thật; app không bao giờ gợi ý cáp ảo.
-Quay về 0.2.5 vẫn mở được cấu hình; bản đó bỏ qua phần nghe thử.
-
-### Nâng cấp từ 0.2.2
-
-Lần đầu mở 0.2.3 chỉ có hai mục thay đổi; thiết bị, thông số, profile và phím tắt giữ nguyên:
-
-| Trong cấu hình cũ | Ở bản 0.2.3 |
-|---|---|
-| Chưa có ngôn ngữ | Tiếng Việt |
-| Màu `ahri` | NineVox, cùng một bảng màu |
-| Màu `nine_vox` (cam, chỉ đổi màu nhấn) | NineVox. Bảng cam cũ không còn |
-| Màu `windows` | Theo Windows, không đổi. Từ 0.6.1 là NineVox |
-
-Bản chụp cũ trong `data\snapshots\` vẫn khôi phục được theo đúng quy tắc này. Quay về bản 0.2.2 vẫn mở được cấu hình,
-nhưng màu NineVox khi đó là bảng cam cũ; chọn lại Ahri nếu cần.
-
-### Nâng cấp từ 0.1
-
-Lần đầu mở 0.2, cấu hình version 3 được chuyển sang version 4. Mọi giá trị giữ nguyên và được lưu thêm thành
-profile **Cấu hình trước 0.2**. File cũ được giữ ở `data\config.v3.json`. Muốn quay về bản 0.1: thoát app,
-chép `config.v3.json` đè lên `config.json` rồi mới mở bản cũ.
-
-### Phím tắt từ 0.2.5 về bản cũ
-
-Phím tắt đã đặt ở bản cũ giữ nguyên. Nếu quay về 0.2.4, bản đó không hiểu tổ hợp hai phím nên chỉ bỏ riêng những phím
-tắt ấy; các mục khác không mất.
-
-## Checklist kiểm tra
-
-### Giao diện
-
-Chụp màn hình mỗi mục. Mục nào sai thì gửi kèm ảnh và nội dung nút **Chép báo cáo**.
-
-- [ ] Mở app: cửa sổ hiện đủ nội dung, không trắng. Gain, EQ và thiết bị đúng như ở bản 0.1.
-- [ ] **Cài đặt**: Sáng, Tối, Theo Windows. Để Theo Windows rồi đổi theme của Windows: app đổi theo.
-- [ ] Kính mờ Bật và Tắt: chữ luôn dễ đọc, không nháy.
-- [ ] **Ngôn ngữ**: chọn English rồi mở từng trang, rê chuột xem tooltip, mở menu tray, bấm X, làm lỗi một phím tắt:
-  không còn câu tiếng Việt nào và câu chữ dễ hiểu. Đổi lại Tiếng Việt có tác dụng ngay.
-- [ ] Màu **NineVox**, **Xanh lá** và **Xanh dương**, mỗi màu ở Sáng và Tối: nền, thẻ, nút, thanh trượt, biểu đồ EQ và logo cùng tông; chữ dễ đọc.
-- [ ] Từng màu với Kính mờ Bật, Tắt và `--opaque`. Đổi qua lại ba màu: icon trên thanh
-  tiêu đề và taskbar đổi theo.
-- [ ] **Cài đặt**, cuộn xuống cuối: thẻ **Giới thiệu** đúng phiên bản; nút **Giấy phép bên thứ ba** mở `THIRD-PARTY-NOTICES.md`.
-- [ ] **Cài đặt**, thẻ **Cập nhật**: bấm **Kiểm tra cập nhật** khi có mạng và khi ngắt mạng: có câu trả lời, không có lỗi đỏ, tiếng không ngắt.
-- [ ] Khi đã có bản mới hơn trên GitHub: có chấm ở nút Cài đặt; **Tải về…** hỏi lại trước khi tải; tải xong báo khớp SHA-256.
-- [ ] Bấm **Start** rồi **Stop** trên màn hình của bàn và ở một trang con: tiếng bật tắt, nút đổi chữ, trang không đổi.
-- [ ] Từng màu khi đang chạy: Mute, A · Gốc và lỗi vẫn nhận ra ngay trên header và icon tray.
-- [ ] **Bàn phòng thu** ở cả sáu tổ hợp màu: màn hình, mic, mixer, bảng giảm tiếng ồn và cụm nút dễ nhìn, dễ đọc.
-- [ ] Bấm màn hình và các nhãn **Đổi giọng**, **EQ**, **Giảm tiếng ồn**: mở đúng trang; **Về bàn** quay lại được.
-- [ ] Vừa nói vừa bấm nút tròn trên mic vài lần, với giọng DSP và giọng AI: giọng đổi ngay, không click, không ngắt; thẻ dưới mic, header và tray
-  ghi đúng.
-- [ ] Vừa nói vừa kéo vòng RNNoise 100 → 50 → 75 %: tiếng nền đổi dần, không giật; số ở trang **Giảm tiếng ồn** khớp.
-- [ ] Vừa nghe thử vừa kéo vài cần gạt lên xuống rồi bấm đúp: nghe đổi ngay, không click; preset ghi **Custom**; số ở PEQ khớp; Ctrl+Z từng bước.
-- [ ] Bấm **Nghe thử**, **A/B**, **Mute**, **Profile**, **Chẩn đoán** ở bàn và ở một trang con: chữ và màu đổi đúng, tiếng không ngắt.
-- [ ] Kéo cửa sổ thật hẹp rồi thật rộng: nút mở trang thu thành icon, các món không chồng nhau, không chữ nào bị cắt.
-- [ ] **Tổng quan** khi đã Stop và khi đang chạy: meter mượt, chấm clipping sáng khi tiếng quá lớn.
-- [ ] **Giảm tiếng ồn**: nhãn gate Đang mở/Đang đóng đổi theo giọng nói.
-- [ ] **EQ** Đơn giản và Nâng cao: kéo điểm PEQ và cần Gain ở cột, hai bên đi theo nhau, giá trị hiện đúng, preset chuyển sang Custom.
-- [ ] **EQ** Đơn giản: kéo từng thanh, số dB và đường trên đồ thị đổi theo ngay.
-- [ ] **EQ** Chép JSON rồi dán vào Notepad; Nhập JSON lại; Ctrl+Z.
-- [ ] **Đổi giọng**: bật tắt, đổi hướng, chọn preset và kéo thanh; mic trên bàn, header và tray ghi đúng giọng đang bật.
-- [ ] **Thiết bị**: các bước kiểm tra đúng thực tế. Rút micro khi đang chạy: app báo lỗi, không tự đổi mic.
-- [ ] **Profile**: tạo tên có dấu, đổi tên, nhân bản, xuất, nhập, xóa, Ctrl+Z.
-- [ ] **Chẩn đoán**: đủ số liệu, Chép báo cáo dán được ra ngoài.
-- [ ] Đổi theme của Windows khi app đang mở, và kính mờ khi rê cửa sổ khác phía sau: không nháy.
-- [ ] Tray: icon đổi khi Start, Mute, A/B. Thử từng mục trong menu.
-- [ ] Đặt phím bằng Ctrl trái, Ctrl phải và Ctrl+Alt; giữ phím bổ trợ một lúc không báo lỗi; Esc giữ phím cũ.
-- [ ] Đặt `Ctrl+U+I`: dưới dòng đó có câu nói Ctrl+U và Ctrl+I bị giữ lại. Thử U trước, I trước, giữ lâu, và khi cửa
-  sổ đã thu xuống tray. Tắt phím tắt này thì Ctrl+U trong trình duyệt dùng lại được ngay.
-- [ ] Phím tắt: đặt phím Mute, thử khi đang ở trong game hoặc Discord.
-- [ ] Bấm X: hộp hỏi hiện ra. Thu xuống tray thì tiếng vẫn chạy; Thoát hẳn thì icon tray mất.
-- [ ] Mở lại app: mọi thứ được khôi phục.
-
-### Điều khiển từ xa hoặc không có màn hình
-
-Đã thử ngày 28/12/2026 trên máy phát triển khi Windows báo màn hình offline, bằng cách chụp cửa sổ tại chỗ: bản 0.2.0
-trắng 98,5%, bản 0.2.1 hiện đủ nội dung ở cả chế độ thường và `--opaque`. Còn cần thử qua đúng phần mềm điều
-khiển từ xa bạn dùng:
-
-- [ ] Mở bản thường qua remote: thấy bàn, header, nút Start; chữ ở mép trái không bị cắt.
-- [ ] Mở bằng `--opaque`: như trên, nền đặc.
-- [ ] Ngắt remote rồi nối lại khi app đang mở: cửa sổ vẫn vẽ và bấm được.
-- [ ] Tắt màn hình vật lý hoặc rút cáp khi app đang mở, rồi xem qua remote.
-- [ ] Vẫn trắng: gửi hai dòng `Đồ họa` và `Nền cửa sổ` cuối cùng trong `logs\ninevox.log`.
-
-### Nghe thử
-
-- [ ] 1. Trong Discord chọn **CABLE Output**, tắt khử noise của Discord. Bấm Start, nói thử: người nghe nghe được.
-- [ ] 2. Đọc "mã, má, mà, mạ, ngã, ngả" và một câu dài tự nhiên. Chuyển A/B: dấu và phụ âm (s, x, kh, th)
-  vẫn rõ ở B.
-- [ ] 3. Bật quạt/AC, thử Nhẹ, Cân bằng, Mạnh: tìm mức mà nền giảm đủ mà giọng chưa méo.
-- [ ] 4. Nói nhỏ và ngồi xa micro: gate không cắt đầu/cuối chữ. Nếu cắt, hạ "Ngưỡng" hoặc giảm "Giảm tối đa".
-- [ ] 5. Gõ phím cơ khi im lặng và khi đang nói: ghi lại mức còn nghe thấy.
-- [ ] 6. Vừa nói vừa đổi preset, kéo điểm PEQ, bật/tắt từng module: không click/pop.
-- [ ] 7. Output gain +12 dB, nói lớn: limiter có giảm, "chặn đỉnh" trong Chẩn đoán vẫn 0, tiếng không rè.
-- [ ] 8. Bấm A/B nhiều lần: không nhảy âm lượng bất thường, không có tiếng lọc lược.
-- [ ] 9. Bấm **Ghi A/B 10 giây**, nghe lại hai file theo đường dẫn hiện ra.
-- [ ] 10. Chạy 30 phút khi dùng thật (xem dưới).
-
-### Nghe thử trực tiếp
-
-Đeo tai nghe, để âm lượng nghe thấp trước.
-
-- [ ] 1. Bấm **Nghe thử** khi app đang dừng: app tự Start, nghe được giọng mình, tiếng vào êm không bụp.
-- [ ] 2. Đổi A/B, rồi kéo EQ hết cỡ và kéo về: nghe rõ thay đổi, không rè, không click.
-- [ ] 3. Bấm Mute khi đang trong cuộc gọi Discord: người nghe không nghe thấy gì, bạn vẫn nghe mình.
-- [ ] 4. Đổi âm lượng nghe và đổi tai nghe: người nghe trên Discord không thấy khác.
-- [ ] 5. Nói cùng một câu ở **-12**, **0**, **+6** và **+12 dB**: ghi lại mức nào nghe rõ, có rè, méo, bơm hay quá lớn không.
-- [ ] 6. Vừa nói vừa kéo thanh 0 → +12 → 0 dB: không click, không nuốt chữ.
-- [ ] 7. Để thanh ở mức dương, bật đổi giọng rồi bấm A/B: B là giọng đã đổi, A là giọng gốc.
-- [ ] 8. Rút tai nghe: app báo lỗi, Discord vẫn có tiếng. Cắm lại, bấm **Nghe thử**: nghe lại được.
-- [ ] 9. Đóng rồi mở lại app: nghe thử đang tắt, tai nghe và âm lượng còn nguyên.
-- [ ] 10. Đọc cùng một câu có dấu và chuyển lần lượt Tự nhiên, Rõ lời, Ấm, Sáng, Podcast, Gaming: khác nhau rõ, không chói,
-  ù, mỏng hay méo dấu, âm lượng không bơm.
-
-### Đổi giọng
-
-Đeo tai nghe, mở **Đổi giọng** rồi bấm **Nghe thử**.
-
-- [ ] 1. Đọc "mã, má, mà, mạ, ngã, ngả" và một câu dài với từng preset trầm: vẫn phân biệt được các dấu, không ù, không rè.
-- [ ] 2. Kéo **Độ trầm** từ 0 tới 100 rồi 150 khi đang nói: giọng đổi mượt, không click. Ghi lại mức mà dấu bắt đầu méo.
-- [ ] 3. Đọc cùng câu đó với **Nữ nhẹ**, **Nữ sáng**, **Anime/vui**: preset nào còn dùng được, preset nào quá giống sóc chuột.
-- [ ] 4. Bật tắt nhiều lần khi đang nói và khi đang ngân dài: không click, không mất hay lặp chữ.
-- [ ] 5. Bấm A/B: A là giọng thật, không lệch nhịp với B.
-- [ ] 6. Trong Discord dùng **CABLE Output**: người nghe nghe giọng đã đổi. Bấm Mute: họ không nghe gì, bạn vẫn nghe mình.
-- [ ] 7. Nói thầm, hắng giọng, cười, nói thật to: không có tiếng lạ quá mức, âm lượng không bơm.
-- [ ] 8. Áp **Game**: đổi giọng tắt. Lưu một profile khi đang bật, đổi qua lại: bật lại đúng giọng.
-
-### Giọng nữ AI (thử nghiệm)
-
-Cần Beatrice VST3 và model do bạn tự tải. Đeo tai nghe, mở **Đổi giọng** rồi bấm **Nghe thử**.
-
-- [ ] 1. Chọn thư mục engine, thêm model, bấm **Dùng** rồi bật lên: thẻ engine ghi **đang chạy** cùng tên Beatrice, không phải **AI engine chưa kết nối**.
-- [ ] 2. Đọc "mã, má, mà, mạ, ngã, ngả", rồi nói chuyện một phút: còn phân biệt được dấu, không nuốt chữ.
-- [ ] 3. So **Giảm tiếng ồn** ở 50, 75 và 100 % với cùng một câu, dùng A/B: mức nào giọng AI sạch và rõ chữ nhất.
-- [ ] 4. Kéo **Cao độ** và **Formant**, đổi giọng khi đang nói: không click, không mất chữ. Ghi lại mức nghe hợp nhất.
-- [ ] 5. Bật tắt AI vài lần khi đang nói, rồi chuyển sang **Giọng trầm** và quay lại.
-- [ ] 6. Discord ở **Studio**: người nghe nhận giọng AI. Bấm Mute: họ không nghe gì, bạn vẫn nghe mình.
-- [ ] 7. Kết thúc `ninevox-beatrice.exe` trong Task Manager khi đang nói: tiếng về giọng dự phòng ngay, rồi AI tự trở lại.
-- [ ] 8. Đổi tên một file `.bin` rồi bấm **Kiểm tra lại**: app nói thiếu file, Discord vẫn nghe bạn. Trả tên cũ, kiểm tra lại: dùng được.
-- [ ] 9. Bấm Stop, rồi thoát app: không còn `ninevox-beatrice.exe` trong Task Manager.
-- [ ] 10. Đổi giọng, **Cao độ**, **Formant**, thoát rồi mở lại app: vẫn đúng model và đúng các mức đó.
-- [ ] 11. Có hai model thì chuyển qua lại khi đang nói: không tiếng nổ, không mất chữ, mỗi model về đúng mức riêng của nó.
-- [ ] 12. Bỏ một model khỏi thư viện: thư mục của nó trên đĩa còn nguyên. Ctrl+Z: mục đó trở lại.
-
-### Soundtest
-
-- [ ] 1. Áp profile soundtest: thẻ soundtest hiện ở đầu cột phải và ghi "Ghi trung thực".
-- [ ] 2. Ghi 10 giây: yên vài giây, vài phím đơn, một hàng phím, spacebar, một đoạn gõ đều. Nghe lại: đủ tiếng trầm và đuôi
-  phím, không có tiếng click chuột ở đầu, nền phòng đều chứ không bị cắt.
-- [ ] 3. Đỉnh trong kết quả ở khoảng -12 tới -6 dBFS; nếu không thì chỉnh Input gain rồi ghi lại.
-- [ ] 4. Khi đang ghi, gõ Tab, Space, Enter với cửa sổ NineVox ở trước: không nút nào bị bấm.
-- [ ] 5. Hủy lúc đếm ngược: không có file. Dừng sớm: file dừng đúng chỗ.
-- [ ] 6. Quay lại Game rồi nói trên Discord: giọng như trước.
-
-### Soak 30 phút
-
-Dùng NineVox với Discord hoặc game như bình thường ở mức Cân bằng trong 30 phút, rồi bấm Stop. Dòng
-"tổng kết" cuối `logs\ninevox.log` cần có underrun 0, đầu ra cạn 0, overrun 0, chặn đỉnh 0, và p99 của DSP
-dưới 1000 µs.
-
-Hoặc đo tự động, xuất im lặng nên không ảnh hưởng ai đang nghe (đóng app NineVox trước):
-
-```powershell
-cargo run --release --example soak -- "USB Condenser" "CABLE In 16" 1800 mute
-```
-
-Thêm `monitor="<tên tai nghe>"` để bật nghe thử suốt phiên; công cụ in số đếm của nhánh nghe thử riêng, và đo
-trễ thật tới tai nghe ở đầu và cuối phiên. Việc đo cần micro có tiếng, dù rất nhỏ.
-
-## Giới hạn đã biết
-
-- **Đổi giọng** bằng DSP không biến bạn thành người khác: cách nhả chữ, hơi thở và âm s, x, kh vẫn là của bạn. Càng kéo mạnh càng
-  nghe giả.
-- Đổi giọng cần nghe ra một cao độ. Giọng khàn, nói thầm, hắng giọng thì đổi ít hoặc hơi gợn; hai người nói cùng lúc hay có nhạc nền
-  thì tiếng dễ rè.
-- Các preset giọng nữ được chỉnh cho giọng nói trầm (bản ghi dùng để đo có cao độ quanh 105–113 Hz). Giọng vốn đã cao thì nên
-  giảm **Cao độ** và **Độ nữ**.
-- **Giọng nữ AI** là bản thử nghiệm: cần engine và model do bạn tự tải. Độ trễ và tải mới được đo trên một máy, với một engine và một model; chất giọng
-  tiếng Việt chưa được đánh giá.
-- Beatrice VST3 bản cũ có thể không tự báo độ trễ. Khi đó NineVox dùng số 37,5 ms trong tài liệu, nên A và B có thể lệch nhẹ.
-- **Thư viện giọng** chỉ nhận model Beatrice 2 và giữ tối đa 64 mục. Thư mục trên ổ mạng hay USB vẫn dùng được, nhưng app không tự tìm lại khi nó đổi chỗ.
-- Đổi model thì engine phải nạp lại, nên có một quãng ngắn người nghe nhận tiếng dự phòng.
-- **Nghe thử trực tiếp** vẫn có trễ (khoảng 65 ms trên máy đã đo), không thay được chế độ nghe không trễ có sẵn trên một số micro và sound card.
-- **Soundtest:** dừng sớm bằng chuột thì tiếng click có thể nằm ở cuối file; để hết giờ nếu cần đoạn cuối sạch.
-- Luồng RAW bỏ qua hiệu ứng của Windows, nhưng không bỏ qua phần xử lý nằm trong chính micro hoặc driver.
-- Ghi soundtest stereo mới chỉ được kiểm bằng tín hiệu tổng hợp, vì máy đã thử chỉ có micro mono. Micro nhiều hơn hai kênh được
-  trộn thành mono.
-- Tiếng gửi Discord/OBS vẫn lấy từ luồng micro thường, nên nếu Windows đang khử noise thì NineVox nhận tiếng đã khử một lần. Tắt
-  trong Windows: **Settings > System > Sound**, chọn micro, **Audio enhancements** > **Off**.
-- NineVox không chống hú. Nghe thử qua loa, hoặc để tai nghe hở gần micro khi âm lượng lớn, vẫn có thể gây vang hoặc hú.
-- Tắt một lần toàn bộ EQ đang đẩy cực đoan (mười band +12 dB) có thể nghe một tiếng bụp nhỏ, ở cả tiếng gửi đi. Kéo từng
-  thanh thì không.
-- NineVox chỉ cảnh báo, không phân biệt chắc chắn được đâu là loa, đâu là tai nghe.
-- Khi rút tai nghe, nghe thử không tự chuyển sang thiết bị khác, để tiếng không bất ngờ phát ra loa.
-- Không đặt phím tắt bằng AltGr được; hãy giữ Ctrl+Alt. Trên bố cục bàn phím có AltGr, Windows coi AltGr như Ctrl+Alt nên
-  AltGr+M vẫn kích hoạt phím tắt Ctrl+Alt+M.
-- Tổ hợp hai phím chính không chạy ở màn hình UAC và màn hình khóa. Khi cửa sổ đang dùng chạy quyền Administrator còn
-  NineVox thì không, Windows cũng không cho NineVox thấy phím. Game có chống gian lận có thể chặn bộ theo dõi bàn phím;
-  hãy dùng phím tắt một phím cho game đó.
-- Windows có thể tự gỡ bộ theo dõi bàn phím nếu máy bị treo nặng, và không báo cho app. Nếu tổ hợp hai phím ngừng chạy,
-  tắt rồi bật lại phím tắt đó trong Cài đặt.
-- Đang giữ Ctrl mà bấm Esc thì Windows hiểu là Ctrl+Esc và mở Start. Việc đặt phím vẫn được hủy và phím cũ vẫn còn.
-- Phím do phần mềm khác gửi, như điều khiển từ xa hay bàn phím ảo, cũng kích hoạt được phím tắt.
-- Phím số ở bàn phím số được lưu thành phím ở hàng số phía trên, nên chỉ hàng số đó kích hoạt được.
-- Log kỹ thuật chỉ có tiếng Việt, kể cả khi giao diện là tiếng Anh. **Chép báo cáo** thì theo ngôn ngữ giao diện.
-- Tray dùng menu gốc của Windows, chưa có bảng điều khiển riêng.
-- Chọn giao diện Sáng khi Windows đang ở chế độ tối: thanh tiêu đề vẫn tối nên chữ "NineVox" và các nút thu
-  nhỏ, phóng to, đóng rất khó thấy. Các nút vẫn bấm được. Bản 0.2.0 cũng vậy.
-- Chưa thử với thiết bị thật: rút/cắm micro, sleep/wake.
-- **Tiếng người, TV, nhạc có lời:** RNNoise giữ lại mọi giọng nói, nên không tách được người nói phía sau.
-- **Phím cơ và chuột:** chỉ giảm một phần, nhất là khi gõ lúc đang nói. Module riêng để dành cho bản sau.
-- **Vang phòng và echo từ loa:** chưa xử lý. Nên đeo tai nghe.
-- **Tiếng xì đều như nhiễu trắng:** model có thể nhầm là giọng và chỉ giảm vài dB. Tiếng quạt/AC trầm giảm tốt hơn.
-- Các số khử noise trong test là từ tín hiệu tổng hợp, không thay cho việc nghe thử giọng thật.
-- Micro USB này khóa ở chu kỳ 10 ms trong shared mode, nên micro và buffer không thể thấp hơn nhiều.
-- Micro nhiều kênh được trộn trung bình thành mono, nên micro chỉ có tiếng ở một kênh sẽ nhỏ đi 6 dB;
-  bù bằng Input gain.
-- Thiết bị không chạy 48 kHz được Windows resample; UI ghi rõ khi điều này xảy ra.
-
-## Giấy phép
-
-Cuối trang **Cài đặt** có thẻ **Giới thiệu**: phiên bản đang chạy, tác giả, những gì không đi kèm NineVox, và nút **Giấy phép bên thứ ba** mở
-`THIRD-PARTY-NOTICES.md`. Nút tìm file này cạnh `ninevox.exe`, hoặc trong thư mục project khi chạy từ `target\`.
-
-Mã của NineVox theo [giấy phép MIT](LICENSE), tác giả Quoc (Nanichoke).
-
-Khử noise dùng [nnnoiseless](https://github.com/jneem/nnnoiseless) 0.5.2, bản Rust của RNNoise, theo
-BSD-3-Clause. Khi đưa `ninevox.exe` cho người khác phải gửi kèm
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) và [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt), file chứa văn bản giấy phép của mọi thư viện trong exe.
-
-NineVox không chứa Beatrice, model JVS, VB-CABLE hay bất kỳ phần nào của chúng, và không phải sản phẩm của Project Beatrice hay VB-Audio. `ninevox-beatrice.exe` là mã của
-NineVox, chỉ nạp engine có sẵn trên máy bạn. Beatrice VST3 và từng model có điều khoản riêng của người làm ra chúng; bạn tự tải và tự đồng ý với điều khoản đó.
-**Việc xin phép Project Beatrice còn đang chờ, chưa có đồng ý nào, nên NineVox không phân phối engine hay model.** Muốn dùng thư viện chính thức `beatrice.lib` hoặc phát hành
-cùng Beatrice thì phải được họ đồng ý trước.
-
-## Phát triển
-
-```powershell
-cargo fmt --check
-cargo test
-cargo build --release
-```
-
-Kiến trúc, các quyết định quan trọng và việc còn dở nằm trong [HANDOFF.md](HANDOFF.md).
-
-Đo đường tiếng không cần giao diện (mặc định không lưu âm thanh):
-
-```powershell
-cargo run --release --example soak -- list
-cargo run --release --example soak -- "USB Condenser" "CABLE In 16" 60 e2e="CABLE Output"
-```
-
-Lệnh thứ hai phát tiếng micro thật vào cáp và đo trễ thật tới CABLE Output. Công cụ từ chối chạy nếu có
-ứng dụng đang thu từ CABLE Output; thêm `mute` để đo độ ổn định trong im lặng. Các tùy chọn khác ghi ở đầu
-`examples/soak.rs`.
-
-`monitor_check` kiểm chứng nghe thử trên thiết bị thật bằng loopback: tiếng ở tai nghe so với tiếng gửi đi, A/B, Mute, EQ,
-âm lượng nghe tới +12 dB, đổi thiết bị. `voice_check` đo đổi giọng: âm lượng và cao độ của từng preset trên một bản ghi (kèm WAV để nghe), giọng thu được ở
-đầu ra và tai nghe thật, và bật tắt liên tục với Mute. `soak` có thêm `voice=deep|female|cycle|compare`, và
-`ai=passthrough|test|beatrice`, `ai_compare`, `kill=<giây>` để đo giọng AI qua sidecar thật. `voice_check library` thử thư viện giọng với
-engine và model thật. `preset_check` đo các preset và thanh EQ trên một bản ghi giọng, và đổi chúng liên tục trên thiết bị thật với
-Mute. Dùng `monitor_check muted` khi đang trong cuộc gọi: đường gửi đi luôn im lặng. Cách chạy ghi ở đầu
-`examples/monitor_check.rs`. `soak clock "<thiết bị phát>"` so hàng đợi mà Windows báo với loopback của chính thiết bị đó.
-
-`soundtest_check ghi` ghi ba soundtest bằng micro thật, thu cùng micro song song rồi so từng mẫu với file. `soundtest_check duong`
-kiểm tra đường gửi đi, nghe thử và ghi A/B không bị ảnh hưởng khi đang ghi soundtest. Cả hai dùng bản sao cấu hình và luôn Mute;
-file ghi được nằm trong `target\soundtest-check-*` cho tới khi bạn xóa.
-
-`cargo` tự tải thư viện từ crates.io theo `Cargo.lock`. Muốn build không cần mạng và giữ mọi thứ trong thư mục project:
-
-```powershell
-cargo vendor vendor
-New-Item -ItemType Directory -Force .cargo | Out-Null
-Set-Content .cargo\config.toml "[source.crates-io]`nreplace-with = 'vendored'`n[source.vendored]`ndirectory = 'vendor'"
-```
-
-Khi đổi thư viện thì xóa `.cargo\config.toml` để tải được bản mới, chạy lại ba lệnh trên, cập nhật bảng trong `THIRD-PARTY-NOTICES.md`, rồi chạy
-`python tools/third-party-licenses.py` để tạo lại `THIRD-PARTY-LICENSES.txt`.
-
-### Phát hành một bản
-
-NineVox tìm bản mới ở [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github) của kho ghi trong hằng số `REPOSITORY`, đầu file
-`src/update.rs`. Mặc định là `Nanichoke/NineVox`.
-
-1. Tăng `version` trong `Cargo.toml`, ví dụ `0.6.2`. App so số này với tag của bản phát hành.
-2. Chạy `cargo fmt --check` và `cargo test`.
-3. Đóng gói. Script build riêng vào `target\package`, dừng lại nếu exe còn chứa đường dẫn của máy bạn, rồi ghi file `.zip` và `.zip.sha256` vào `target\dist`:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File package.ps1
-   ```
-
-4. Trên GitHub, tạo release với tag `v0.6.2`, đính kèm **cả hai file** trong `target\dist\`: file `.zip` và file `.zip.sha256`.
-5. Publish, không chọn **Set as a pre-release**. App chỉ thấy bản mà GitHub ghi là **Latest**.
-6. Mở một bản NineVox cũ hơn, bấm **Kiểm tra cập nhật**, rồi tải thử: thẻ phải báo khớp mã SHA-256.
-
-Những điều app cần để nhận ra bản phát hành:
-
-- Tag là `v` và ba số, như `v0.6.2`. Tag kiểu `v0.7.0-beta` bị bỏ qua.
-- App tải file `.zip` đầu tiên trong release, nên chỉ đính kèm một file. Tên file chỉ dùng chữ không dấu, số, `.`, `_`, `-`, `+`, và file dưới 512 MB.
-- File mã kiểm tra mang đúng tên file nén cộng `.sha256`, bên trong là 64 ký tự hex, hai dấu cách, rồi tên file nén.
-- Nén lại là mã đổi: tạo lại file `.sha256` mỗi khi tạo lại file `.zip`.
-
-File `.sha256` giúp phát hiện file hỏng hoặc tải thiếu. Nó nằm cùng chỗ với file nén nên không chứng minh được ai đã phát hành.
-
-Không đưa vào file nén: `data\`, `logs\`, `recordings\`, Beatrice, hay bất kỳ engine và model giọng nào.
-
-### Chụp giao diện tự động
-
-```powershell
-cargo run --release --example screenshots          # khi đã Stop
-cargo run --release --example screenshots -- live  # đang chạy, xuất im lặng
-cargo run --release --example screenshots -- green en    # màu Xanh lá (hoặc blue), tiếng Anh; dùng kèm live được
-cargo run --release --example screenshots -- soundtest   # một lần ghi soundtest thật, với Mute; dùng kèm en được
-cargo run --release --example screenshots -- voice       # trang Đổi giọng khi tắt, trầm, nữ; không mở micro
-cargo run --release --example screenshots -- ai          # giọng nữ AI: chưa cấu hình, và kênh thử qua sidecar thật
-cargo run --release --example screenshots -- desk        # bàn phòng thu khi đã Stop, ở ba cỡ cửa sổ
-cargo run --release --example screenshots -- states      # bàn khi chạy, Mute, A, nghe thử, đổi giọng; không mở micro
-cargo run --release --example screenshots -- about       # cuối trang Cài đặt, nơi có thẻ Cập nhật và Giới thiệu
-cargo run --release --example screenshots -- desk update # như khi có bản mới, không hỏi mạng; dùng kèm about được
-cargo run --release --example screenshots -- listen=6    # Tổng quan và Thiết bị với Âm lượng nghe +6 dB
-```
-
-Ảnh vào thư mục `screenshots\`. Công cụ dùng cấu hình tạm nên không chạm vào cấu hình của bạn. Ảnh các
-trang có tên micro của máy; ảnh `desk` và `states` thì không. Ảnh không có kính mờ vì phần đó do Windows ghép.
-
-### Cấu trúc
-
-| File | Vai trò |
-|---|---|
-| `src/session.rs` | Trạng thái app không phụ thuộc giao diện: cấu hình, Undo, profile, Start/Stop |
-| `src/config.rs`, `profile.rs`, `hotkey.rs`, `undo.rs` | Cấu hình và migration, profile, phím tắt, hoàn tác |
-| `src/chords.rs` | Nhận biết tổ hợp hai phím chính: thuần tính toán, không gọi Windows |
-| `src/i18n.rs` | Hai ngôn ngữ: `t!`, `tf!`, `text!` nhận câu Việt và câu Anh cạnh nhau, thiếu một câu là không biên dịch được |
-| `src/setup.rs`, `meters.rs`, `logo.rs` | Kiểm tra thiết lập và cảnh báo, số liệu meter, logo chín thanh |
-| `src/update.rs` | Hỏi GitHub về bản mới, tải file khi được yêu cầu, so SHA-256. Nơi phát hành là hằng số `REPOSITORY` |
-| `src/renderer.rs` | Chọn DirectX 12, card đồ họa hay WARP, và cửa sổ trong suốt hay đặc |
-| `src/ui.rs`, `src/ui/` | Cửa sổ, khung, theme, icon, widget và mỗi trang một file. `desk.rs` vẽ bàn phòng thu, `controls.rs` tính núm xoay và cần gạt của bàn, `console.rs` là các nút ở mép bàn và nút Start/Stop, `updates.rs` là thẻ Cập nhật |
-| `src/platform/` | Phần riêng của Windows: tray và phím tắt một phím (luồng riêng), `keyhook` cho tổ hợp hai phím, kính, một instance, clipboard, hộp chọn file, `http` (HTTPS qua WinHTTP) và `hash` (SHA-256) |
-| `src/dsp/` | `chain` ghép chuỗi, `settings` thông số, `denoise`, `voice` và `psola` đổi giọng, `ai` nối giọng AI, `filter`, `dynamics` |
-| `src/ai/` | Giọng nữ AI: `ipc` bộ nhớ chung, `host` quản lý sidecar, `sidecar`, `engine` và `vst3` chạy trong sidecar, `model` kiểm tra thư mục, `library` thư viện giọng, `scout` tìm lại thư mục đã đổi chỗ |
-| `src/bin/ninevox-beatrice.rs` | Tiến trình phụ chạy engine |
-| `src/audio/` | `engine` luồng WASAPI, `latency`, `bridge`, `drift`, `ring_buffer`, `monitor` (nhánh nghe thử), `raw_capture` (luồng RAW cho soundtest), `devices`, `stats` |
-| `src/recording.rs`, `soundtest.rs`, `logging.rs` | Ghi thử và A/B, ghi soundtest 24-bit, log |
-| `examples/` | `soak`, `monitor_check`, `preset_check`, `voice_check` và `soundtest_check` đo trên thiết bị thật, `screenshots` chụp giao diện, `fake_vst3` là plugin giả cho test |
-| `tests/sidecar.rs` | Chạy sidecar thật với kênh thử và plugin giả: kill, treo, chậm, model hỏng, tiến trình mồ côi |
-| `tests/realtime.rs` | Kiểm tra đường xử lý không cấp phát bộ nhớ và không chậm đi khi im lặng |
+| A new version | A dot on the corner of **Settings** in the top row. Settings shows the version, **Open release page**, and **Download…** |
+| You have the latest version, nothing has been released yet, or GitHub could not be reached | One line in the **Updates** card, with no pop-up |
+
+**NineVox never downloads or installs anything by itself.** **Download…** first shows the file name, size, and source; the download starts only when
+you press **Download** there. The file goes into `updates\`. If the release includes a `.sha256` file, NineVox checks the download against it and
+deletes a file that does not match. If there is none, the card says that the file could not be verified.
+
+To install, exit NineVox and extract the file over your current folder. Your settings are kept.
+
+NineVox sends GitHub only a request for the release information, with the version you are running. Like any website, GitHub sees your IP address.
+Your settings, device names, and audio are never sent.
+
+To publish a release with its `.sha256` file, follow [the steps in the Vietnamese README](README.vi.md#phát-hành-một-bản). The repository is set by the
+`REPOSITORY` constant in `src/update.rs`.
+
+## Hotkeys with two main keys
+
+A hotkey can use up to two main keys, such as `Ctrl+U+I`. To set it, hold Ctrl, press U, keep holding it and press I, then
+release everything. When you use it, you can press U or I first. Holding the keys runs the action once; release at least
+one main key and press it again to repeat.
+
+- **While the hotkey is on, NineVox holds back both Ctrl+U and Ctrl+I**, even if you press only one of them, so other apps
+  do not receive them. Otherwise, pressing Ctrl+U+I in a browser would open the page source every time. Plain U and I, and
+  combinations such as Ctrl+Shift+U, still work normally. Pick keys you do not use on their own with that modifier.
+- Two-key hotkeys with Alt also need Ctrl, such as `Ctrl+Alt+1+2`. With Alt alone, releasing it would open the active app's
+  menu bar.
+- `Ctrl+U` and `Ctrl+I` cannot be assigned to other actions while `Ctrl+U+I` is set.
+- NineVox installs a Windows keyboard hook only while a two-key hotkey is on, and removes it as soon as the last one is
+  turned off or cleared. The hook only compares keys with your hotkeys. It does not store, log, or send what you type.
+- Two-key hotkeys do not work on UAC prompts or the lock screen, or while the active window runs as administrator and
+  NineVox does not. Games with anti-cheat may block them; use a one-key hotkey there.
+- If a two-key hotkey stops working after the PC was badly frozen, Windows may have removed the hook. Turn the hotkey off
+  and on again in **Settings**.
+
+## License
+
+The **About** card at the end of **Settings** shows the version you are running, the author, and what NineVox does not include. Its
+**Third-party licenses** button opens `THIRD-PARTY-NOTICES.md`, which has to be next to `ninevox.exe`.
+
+NineVox's own code is under the [MIT License](LICENSE), by Quoc (Nanichoke).
+
+Noise reduction uses [nnnoiseless](https://github.com/jneem/nnnoiseless), a Rust port of RNNoise, under BSD-3-Clause. If
+you share `ninevox.exe`, include [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt), which has the full license text of every
+library in the exe.
+
+NineVox contains no part of Beatrice, the JVS model, or VB-CABLE, and is not affiliated with Project Beatrice or VB-Audio. `ninevox-beatrice.exe` is
+NineVox's own code; it only loads an engine that is already on your PC. Beatrice and each model have their own terms, which you accept yourself when you
+download them. **Permission from Project Beatrice is still pending and nothing has been granted, so NineVox does not distribute the engine or any model.** Using the
+official `beatrice.lib` or distributing anything together with Beatrice needs their permission first.

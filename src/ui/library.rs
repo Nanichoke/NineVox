@@ -306,6 +306,10 @@ impl NineVoxApp {
                             "No models yet. Add a Beatrice 2 model folder that you downloaded yourself, after reading its terms."
                         ),
                     );
+                    let add = t!("Thêm model…", "Add model…");
+                    if button(ui, Look::Primary, Icon::Import, add).clicked() {
+                        *command = Some(Command::Add);
+                    }
                 }
                 for model in &models {
                     if let Some(c) = row(ui, session, model) {
@@ -313,7 +317,7 @@ impl NineVoxApp {
                     }
                 }
                 let add = t!("Thêm model…", "Add model…");
-                if button(ui, Look::Normal, Icon::Import, add).clicked() {
+                if button(ui, Look::Primary, Icon::Import, add).clicked() {
                     *command = Some(Command::Add);
                 }
                 for (name, size) in size_rows(session) {
